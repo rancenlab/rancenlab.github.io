@@ -1,0 +1,49 @@
+---
+interface Props { kind: 'chip' | 'journal' }
+const {kind}=Astro.props;
+---
+<i aria-hidden="true" class:list={['object',kind]}>
+ {kind==='chip' ? <i class="package">
+   {[0,90,180,270].map(angle=><i class="pins" style={`transform:rotate(${angle}deg)`}></i>)}
+   {Array.from({length:7},(_,i)=><i class="die" style={`transform:translateZ(${i*2}px)`}></i>)}
+   <i class="face">
+    <svg width="44" height="38" viewBox="0 0 44 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 12Q22 -4 40 12M11 20Q22 10 33 20M18 28Q22 24 26 28"/><circle cx="22" cy="34" r="1"/></svg>
+    <b>IoT</b>
+   </i>
+ </i> : <i class="binding">
+   {Array.from({length:6},(_,i)=><i class="page" style={`transform:translateZ(${i*1.4+1}px)`}></i>)}
+   <i class="ribbon"></i>
+   <i class="cover"><b>R.</b><i></i></i>
+ </i>}
+</i>
+<style>
+.object{position:absolute;display:grid;place-items:center;perspective:480px;width:158px;height:158px;top:50%;pointer-events:auto;z-index:1}
+.object i{position:absolute;display:block}
+.chip{left:calc(50% + 518px);margin-top:-223px}
+.journal{left:calc(50% + 124px);margin-top:-98px}
+.package,.binding{transform-style:preserve-3d;transition:transform .52s cubic-bezier(.2,.9,.25,1.25)}
+.package{width:100px;height:100px;transform:rotateX(36deg) rotateY(-10deg) rotateZ(27deg);box-shadow:10px 17px 21px #12151a49}
+.pins{inset:0;transform-style:preserve-3d}
+.pins:before,.pins:after{content:'';position:absolute;top:-16px;height:21px;left:5px;width:90px;background:repeating-linear-gradient(90deg,#515459 0 1px,#eef0f4 2px,#a7adb7 4px,#424448 6px,transparent 6px 11.25px)}
+.pins:after{top:-9px;height:10px;transform-origin:top;transform:rotateX(55deg);filter:brightness(.7)}
+.die,.face{inset:0;border-radius:8px;background:linear-gradient(120deg,#151515,#4c5057 35%,#16171a 70%)}
+.face{transform:translateZ(13px);background:linear-gradient(145deg,#55575a,#141416 62%,#303239);border:1px solid #393838;box-shadow:inset 0 1px #ffffff70;color:#fff}
+.face svg{margin-top:18px}
+.face b{display:block;font:14px monospace;letter-spacing:2px;color:#bbb}
+.face:before{content:'';position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#ff6024;box-shadow:0 0 8px #ff6024}
+.binding,.cover{background:#1244da;border-radius:3px 10px 10px 3px}
+.binding{width:92px;height:122px;transform:rotateX(26deg) rotateY(14deg) rotateZ(-17deg);box-shadow:3px 9px 15px #0004}
+.page{inset:2px 3px 2px 0;background:repeating-linear-gradient(#fffef4 0 10px,#b7c3e3 10px 11px);border-radius:2px 9px 9px 2px;border:1px solid #d8d7cb}
+.cover{inset:0;transform-origin:left;transform:translateZ(10px) rotateY(-8deg);transition:transform .55s;box-shadow:inset 5px 0 #143eb2,inset 7px 0 #5f84ff;background:linear-gradient(125deg,#3068ff,#0a34c5)}
+.cover b{display:block;color:white;font:italic bold 42px/110px Georgia}
+.cover i{inset:0 10px 0 auto;width:6px;background:#ffc32f;box-shadow:1px 1px 2px #0005}
+.ribbon{width:9px;height:24px;background:#fe5a29;bottom:-14px;left:18px;transform:translateZ(6px)}
+@media(prefers-reduced-motion:no-preference){
+ :global(.station:is(:hover,:focus-visible)) .package{transform:translateZ(28px) rotateX(12deg) rotateZ(-9deg)}
+ :global(.station:is(:hover,:focus-visible)) .cover{transform:translateZ(10px) rotateY(-64deg)}
+ :global(.station:is(:hover,:focus-visible)) .binding{transform:translateZ(20px) rotateX(10deg) rotateZ(-7deg)}
+}
+@media(max-width:760px){
+ :global(.atlas:not(.free)) .object{left:auto;right:0;top:50%;margin:0;transform:translateY(-50%) scale(.49);transform-origin:right center}
+}
+</style>

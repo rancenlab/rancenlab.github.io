@@ -1,0 +1,32 @@
+<fieldset class="energy">
+ <legend>一台设备，一天用几度电？</legend>
+ <label>恒定功率 <output id="kw">2 kW</output><input type="range" min="0.5" max="5" step="0.5" value="2" id="power"/></label>
+ <label>运行时间 <output id="hours">8 小时</output><input type="range" min="1" max="24" value="8" id="duration"/></label>
+ <div class="plot" aria-hidden="true"><i></i></div>
+ <strong id="kwh" aria-live="polite">2 kW × 8 h = 16 kWh</strong>
+ <small>色块的宽度表示时间，高度表示功率，面积表示用电量。</small>
+</fieldset>
+<style>
+.energy{margin:22px 0 0;border:1px solid var(--line);padding:15px;min-width:0;border-radius:10px}
+legend{font-weight:650}
+label,small{display:block;font-size:13px}
+output{float:right}
+input{display:block;width:100%;margin:6px 0 14px;accent-color:#1556ff}
+.plot{height:95px;background:linear-gradient(to top,var(--line) 1px,transparent 1px) 0 0/100% 20%,linear-gradient(to right,var(--line) 1px,transparent 1px) 0 0/8.33333% 100%;position:relative;margin:12px 0;border-bottom:1px solid var(--ink)}
+.plot i{position:absolute;bottom:0;left:0;width:33.333%;height:40%;background:#245bffab;border-top:2px solid #245bff}
+</style>
+<script>
+const power=document.querySelector<HTMLInputElement>('#power')!;
+const hours=document.querySelector<HTMLInputElement>('#duration')!;
+const area=document.querySelector<HTMLElement>('.plot i')!;
+function updateEnergy(){
+ const p=power.valueAsNumber,h=hours.valueAsNumber;
+ document.getElementById('kw')!.textContent=p+' kW';
+ document.getElementById('hours')!.textContent=h+' 小时';
+ document.getElementById('kwh')!.textContent=p+' kW × '+h+' h = '+p*h+' kWh';
+ area.style.width=h/24*100+'%';
+ area.style.height=p/5*100+'%';
+}
+power.oninput=hours.oninput=updateEnergy;
+updateEnergy();
+</script>

@@ -1,15 +1,69 @@
 ---
+import EnergyLab from '../components/EnergyLab.astro';
+import DeskObject from '../components/DeskObject.astro';
 import Base from '../layouts/Base.astro';
-import KnowledgeUniverse from '../components/KnowledgeUniverse.astro';
-import { getContent, href } from '../lib/content';
-import '../styles/universe-home.css';
-const { posts, series } = await getContent();
+import {getContent,href,postHref,seriesHref,readingTime,dateLabel,chapters} from '../lib/content';
+import '../styles/atlas.css';
+const {posts,series}=await getContent();
+const published=posts.filter(p=>!p.data.draft);
+const latest=published[0];
+const routes=[
+ ['电力交易','electricity-trading',352,102],['市场结构','electricity-market-structure',540,102],['负荷预测','electricity-trading-forecast',740,102],['现货交易','electricity-trading-spot',935,102],
+ ['物联网','internet-of-things',498,450],['数据采集','iot-data-journey',654,450],['边缘网关','iot-edge-gateway',819,450],['远程控制','iot-remote-control',984,450],
+ ['关于我','about',165,582],['实验室','lab',530,582],['日常手记','notes',862,582]
+] as const;
+const sheets=[
+ {id:'about',title:'关于 Raycen',description:'技术学习者，实践记录者。保持好奇，把技术理解得更深一点。',url:href('about/'),action:'个人主页'},
+ {id:'lab',title:'实验室',description:'从现场问题出发，看看设备、数据和控制如何配合。',items:published.filter(p=>p.data.slug.endsWith('-case'))},
+ {id:'notes',title:'日常手记',description:'这里留给生活与随笔。',items:published.filter(p=>!p.data.series && p.data.tags.some(t=>["生活","随笔","日常"].includes(t))),url:href('subscribe/'),action:'订阅更新'},
+ {id:'electricity-trading',title:'电力交易',items:series.filter(s=>s.data.slug.startsWith('electricity')).map(s=>({data:s.data,url:seriesHref(s)}))},
+ {id:'internet-of-things',title:'物联网',items:chapters(published,'internet-of-things')},
+ ...published.map(p=>({id:p.data.slug,title:p.data.title,description:p.data.description,url:postHref(p),action:'阅读全文',meta:[dateLabel(p.data.publishedAt),readingTime(p.body)+' 分钟阅读',...p.data.tags].join('　')}))
+];
 ---
 <Base home>
-  <div class="universe-home">
-    <div class="sky-background" aria-hidden="true"><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><canvas class="sky-starfield"></canvas><div class="sky-orbit"></div><div class="sky-planet"></div><div class="sky-pointer-light"></div><div class="sky-meteors"><i></i><i></i></div></div>
-    <header class="sky-intro"><span>AN OPEN UNIVERSE</span><h1>让思考，连成宇宙。</h1><p>每一颗星，都是一次探索。</p></header>
-    <KnowledgeUniverse posts={posts} series={series} />
-    <footer class="sky-footer"><span>拖动探索 · 点击星系展开</span><div><a href={href('posts/')}>全部文章 ↗</a><a href={href('subscribe/')}>RSS 订阅 ↗</a></div></footer>
+<section class="atlas" aria-label="个人创意工作台">
+ <div class="modes"><button id="canvas-mode">画布</button><a href={href('posts/')}>列表</a></div>
+ <div class="view">
+  <div class="world">
+   <svg class="rail" viewBox="0 0 1200 660" fill="none" aria-hidden="true">
+    <g stroke-width="14" stroke-linecap="round">
+     <path id="power-route" stroke="#184fff" d="M-800 293H23Q73 293 107 329L189 408Q224 408 253 274L275 169Q290 102 352 102H943Q1020 102 1054 49L1270 -310"/>
+     <path stroke="#ff4a20" d="M-800 393H50Q89 393 121 408H189C235 408 225 450 288 450H1000Q1090 450 1160 397L1750 14"/>
+     <path stroke="#0cac55" d="M165 582C40 582 85 464 189 408Q216 523 306 523H405C468 523 444 582 530 582H888Q948 582 1010 655L1470 1200"/>
+    </g>
+    <circle class="pulse" r="5" fill="white"><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#power-route"/></animateMotion></circle>
+    <path d="M740 102v89" stroke="#184fff" stroke-width="4" stroke-dasharray="7 6"/>
+    <g transform="translate(74 32)" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+      <path d="M84 0L57 168L28 233H49L84 191L119 233H140L111 168Z M84 0L23 52H145Z M73 67L9 106H159L95 67M61 147H107M57 168H111M76 52L100 106L57 168L119 233M92 52L68 106L111 168L49 233M27 52v19m112-19v19M13 106v20m141-20v20"/>
+      <path stroke-width="1" d="M-180 98Q-53 110 27 71M-180 155Q-53 163 13 126M139 71q52 34 113 18M154 126q35 20 67 17M-10 234h183m-142 5h70M39 52l16-13 9 13 14-21 16 21 13-13 14 13M28 106l14-15 9 15 15-21 9 21 14-21 18 21 7-15 18 15"/>
+    </g>
+   </svg>
+   <h1><button data-open="about"><i></i>Raycen</button></h1>
+   {latest && <button class="ticket" aria-label={latest.data.title} data-open={latest.data.slug}>
+     <svg viewBox="0 0 150 115" fill="none" stroke="#151515" stroke-width="2" aria-hidden="true">
+      <path d="M5 105V69L39 49v20l34-20v20l34-20v20l34-20v56ZM16 61l2-32h11l1 25M49 63l2-46h10l2 37M0 105h150M14 79h17v12H14zm34 0h17v12H48zm34 0h17v12H82zm34 0h17v12h-17z"/>
+      <path d="M52 11Q66 0 84 9t36-2M75 20q10 7 34 1" stroke="#174aff"/>
+     </svg>
+     <span><small>最近在写</small><strong>{latest.data.title} ↗</strong><em>{latest.data.tags.slice(0,2).join('　/　')}　 {dateLabel(latest.data.publishedAt)}</em></span>
+   </button>}
+   {routes.map(([label,id,x,y],i)=><button class:list={['station',{major:[0,4,8,9,10].includes(i)}]} style={`--x:${x}px;--y:${y}px;--color:${i<4?'#184fff':i<8?'#ff4a20':'#0cac55'}`} data-open={id}><span>{label}</span>{id==='internet-of-things' && <DeskObject kind="chip"/>}{id==='notes' && <DeskObject kind="journal"/>}</button>)}
   </div>
+ </div>
+ <div class="tools"><button id="out" aria-label="缩小">−</button><button id="reset" aria-label="复位">100%</button><button id="in" aria-label="放大">+</button><button id="fit" aria-label="回到工作台">⌖</button></div>
+ <button class="mini" aria-label="缩略地图"><svg viewBox="0 0 1200 660"><g fill="none" stroke-width="32"><path d="M0 300L190 410 330 102H1020" stroke="#184fff"/><path d="M0 410L470 450H1170" stroke="#ff4a20"/><path d="M165 582L190 410 530 582H890" stroke="#0cac55"/></g></svg><i></i></button>
+ <div class="hint"><span>拖动探索　·　</span>点击站点　 <a href={href('subscribe/')}>RSS ↗</a></div>
+ <dialog id="sheet" aria-label="内容预览"><form method="dialog"><button aria-label="关闭预览">×</button></form><button id="sheet-back" hidden>← 返回专题</button>
+ {sheets.map(s=><section id={'sheet-'+s.id} hidden>
+   <h2>{s.title}</h2>
+   {'meta' in s && <small>{s.meta}</small>}
+   {s.id==='lab' && <EnergyLab/>}
+   {'description' in s && <p>{s.description}</p>}
+   {'items' in s && s.items?.map(p=>'url' in p?<a href={p.url}>{p.data.title} ↗</a>:<button data-open={p.data.slug}>{p.data.title}</button>)}
+   {'items' in s && !s.items?.length && <p>还没有发布手记。</p>}
+   {'url' in s && <a href={s.url}>{s.action} ↗</a>}
+ </section>)}
+ </dialog>
+</section>
 </Base>
+<script src="../scripts/atlas.ts"></script>
