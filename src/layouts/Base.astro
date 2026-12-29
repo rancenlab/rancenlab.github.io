@@ -5,15 +5,15 @@ import '../styles/themes.css';
 import '../styles/studio.css';
 import { siteConfig, profile } from '../config';
 import { href } from '../lib/content';
-interface Props { title?: string; description?: string; article?: boolean; noindex?: boolean; home?: boolean; }
-const { title, description = siteConfig.description, article = false, noindex = false, home = false } = Astro.props;
+interface Props { title?: string; description?: string; article?: boolean; noindex?: boolean; home?: boolean; sky?: boolean; }
+const { title, description = siteConfig.description, article = false, noindex = false, home = false, sky = false } = Astro.props;
 const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} · 记录、理解、实践`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 const links = [{ path: '', label: '首页' }, { path: 'posts/', label: '文章' }, { path: 'series/', label: '系列' }, { path: 'tags/', label: '标签' }, { path: 'about/', label: '个人主页' }];
 ---
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-default={sky ? "dark" : "light"} data-theme={sky ? "dark" : "light"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,9 +23,9 @@ const links = [{ path: '', label: '首页' }, { path: 'posts/', label: '文章' 
     <meta name="color-scheme" content="light" />
     <script is:inline>
       (() => {
-        let theme = 'light';
+        let theme = document.documentElement.dataset.default;
         try {
-          if (localStorage.getItem('fieldnotes-theme') === 'dark') theme = 'dark';
+          const saved = localStorage.getItem('fieldnotes-theme'); if (saved === 'dark' || saved === 'light') theme = saved;
         } catch {}
         document.documentElement.dataset.theme = theme;
         document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#07080e' : '#f5f6fc';
@@ -91,13 +91,13 @@ const links = [{ path: '', label: '首页' }, { path: 'posts/', label: '文章' 
       });
       window.addEventListener('pageshow', () => {
         try {
-          document.documentElement.dataset.theme = localStorage.getItem('fieldnotes-theme') === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = localStorage.getItem('fieldnotes-theme') || document.documentElement.dataset.default;
         } catch {}
         syncTheme();
       });
       window.addEventListener('storage', (event) => {
         if (event.key === 'fieldnotes-theme' || event.key === null) {
-          document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = event.newValue || document.documentElement.dataset.default;
           syncTheme();
         }
       });

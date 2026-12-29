@@ -12,7 +12,7 @@ const target = (route = "") => `${base}/${route}`;
 test("首页、导航与移动布局", async ({ page }, testInfo) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await expect(page.locator("h1")).toContainText("Raycen");
   await expect(page.locator(".station")).toHaveCount(11);
   if (testInfo.project.name === "mobile")
@@ -30,7 +30,7 @@ test("首页、导航与移动布局", async ({ page }, testInfo) => {
   ).toBe(true);
   await mkdir("artifacts", { recursive: true });
   await page.screenshot({
-    path: `artifacts/home-${testInfo.project.name}.png`,
+    path: `artifacts/studio-${testInfo.project.name}.png`,
     fullPage: true,
   });
   await page
@@ -42,7 +42,7 @@ test("首页、导航与移动布局", async ({ page }, testInfo) => {
 });
 
 test("主题支持键盘切换，跨页面与刷新保留选择", async ({ page }, testInfo) => {
-  await page.goto(target());
+  await page.goto(target("studio/"));
   const root = page.locator("html");
   const toggle = page.getByRole("button", { name: "深空主题", exact: true });
   await expect(root).toHaveAttribute("data-theme", "light");
@@ -91,7 +91,7 @@ test("浏览器存储不可用时仍可切换主题", async ({ page }) => {
       },
     });
   });
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "深空主题", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -101,7 +101,7 @@ test("浏览器存储不可用时仍可切换主题", async ({ page }) => {
 });
 
 test("工作台缩放、预览、返回定位与专注模式", async ({ page }, info) => {
-  await page.goto(target());
+  await page.goto(target("studio/"));
   if (info.project.name === "mobile")
     await page.locator("#canvas-mode").click();
   await page.locator("#in").click();
@@ -125,7 +125,7 @@ test("工作台缩放、预览、返回定位与专注模式", async ({ page }, 
 });
 test("专题站点与文章预览支持键盘操作", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await page.locator('[data-open="internet-of-things"]').press("Enter");
   await page.locator("#sheet section:visible button").first().click();
   await expect(page.locator("#sheet section:visible a")).toContainText(
@@ -136,7 +136,7 @@ test("专题站点与文章预览支持键盘操作", async ({ page }) => {
 });
 
 test("个人主页、手记入口与友好 RSS 订阅页有效", async ({ page, request }) => {
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await page
     .getByRole("navigation", { name: "主导航" })
     .getByRole("link", { name: "个人主页" })
@@ -145,7 +145,7 @@ test("个人主页、手记入口与友好 RSS 订阅页有效", async ({ page, 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Raycen");
   await expect(page.getByText("我的学习方式")).toBeVisible();
 
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await page.getByRole("link", { name: "列表" }).click();
   await expect(page).toHaveURL(new RegExp("/posts/$"));
 
@@ -280,7 +280,7 @@ test("旧测试内容返回 404，订阅与站点地图只含新专题", async (
 });
 
 test("工作台物件、预览返回和用电实验", async ({ page }) => {
-  await page.goto(target());
+  await page.goto(target("studio/"));
   await page.locator(".chip").click();
   const entry = page.locator("#sheet-internet-of-things button").last();
   await entry.click();
@@ -313,4 +313,27 @@ test("功率章节内嵌用电实验，目录跟随阅读", async ({ page }, inf
       .evaluate((h) => h.scrollIntoView({ behavior: "instant" }));
     await expect(page.locator(".toc .reading")).toBeInViewport();
   }
+});
+
+test("星空首页、星系分页、筛选与进入文章", async ({ page }, info) => {
+  await page.goto(target());
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".sky-galaxy")).toHaveCount(3);
+  await expect(page.locator(".sky-count")).toContainText("62 颗星");
+  await page.screenshot({
+    path: "artifacts/home-" + info.project.name + ".png",
+    fullPage: true,
+  });
+  await page.locator("[data-view-action=in]").click();
+  await expect(page.locator("[data-view-scale]")).toHaveText("110%");
+  await page.locator("[data-view-action=reset]").click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page
+    .locator(".sky-galaxy-entry[data-enter-galaxy=electricity-trading]")
+    .click();
+  await page.locator('[data-article-direction="1"]').click();
+  await expect(page.locator(".galaxy-article-star")).toHaveCount(2);
+  await page.locator("[data-galaxy-search]").fill("电网基础");
+  await page.locator(".galaxy-article-star").click();
+  await expect(page).toHaveURL(/power-grid-basics\/$/);
 });

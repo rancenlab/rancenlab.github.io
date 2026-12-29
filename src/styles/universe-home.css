@@ -167,3 +167,35 @@
   .galaxy-article-stars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; padding: 16px 0; }
   .galaxy-article-star { min-height: 124px; font-size: 11px; padding: 15px 8px; gap: 9px; }
 }
+
+/* Series disks share a center with the interactive star. */
+.spiral { position:absolute; width:124%; height:auto; left:50%; top:calc(44% - 32px); transform:translate(-50%,-50%);pointer-events:none;transition:filter .4s; }
+.sky-galaxy:is(:hover,:focus-within) .spiral{filter:brightness(1.25)}
+.sky-galaxy{width:clamp(215px,27vw,440px)}
+.sky-galaxy-caption h2{font-size:clamp(14px,1.25vw,19px);text-wrap:balance}
+.sky-galaxy-caption>span,.sky-count,.sky-footer,.sky-intro p{font-size:12px}
+html[data-theme] .home-page:has(.universe-home) .site-header{background:transparent}
+html[data-theme] .home-page:has(.universe-home) nav a.active{border-color:var(--sky-star)}
+html[data-theme] .galaxy-dialog{max-width:calc(100vw - 32px)}
+@media(max-width:680px){
+ .sky-page:has(> :nth-child(3):last-child){display:block;inset:133px 3% 126px}
+ .sky-page:has(> :nth-child(3):last-child)>.sky-galaxy{position:absolute;top:calc(18% + var(--object-order)*32%);left:32%;width:62%;height:clamp(130px,19svh,175px);transform:translate(-50%,-50%)}
+ .sky-page:has(> :nth-child(3):last-child)>.sky-galaxy:nth-child(2){left:68%}
+ .sky-page:has(> :nth-child(3)) .sky-galaxy-caption h2{font-size:13px;margin:0;line-height:1.35}
+ .sky-galaxy-caption>span,.sky-count,.sky-footer,.sky-intro p{font-size:10px}
+ .sky-footer>div{gap:10px}
+ .sky-footer>span{display:none}
+ .sky-footer>div{width:100%;justify-content:space-between}
+ .sky-count{top:110px}
+ .sky-intro{top:2%}
+ .spiral{width:110%}
+}
+
+.sky-galaxy-caption h2 .series-subtitle{font:inherit;opacity:1;margin:0}
+@media(max-width:680px){
+ .sky-galaxy-caption .series-subtitle{display:none}
+ .universe-home{min-height:675px}
+ .sky-page[hidden]{display:none!important}
+ .sky-page:has(> :nth-child(3):last-child) .sky-galaxy-caption h2{font-size:15px}
+ .sky-galaxy-caption h2 a{padding:4px}
+}
