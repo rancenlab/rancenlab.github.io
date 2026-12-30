@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/future.css';
 import '../styles/themes.css';
 import '../styles/studio.css';
+import '../styles/unified.css';
 import { siteConfig, profile } from '../config';
 import { href } from '../lib/content';
 interface Props { title?: string; description?: string; article?: boolean; noindex?: boolean; home?: boolean; sky?: boolean; }
@@ -10,7 +11,7 @@ const { title, description = siteConfig.description, article = false, noindex = 
 const fullTitle = title ? `${title} · ${siteConfig.name}` : `${siteConfig.name} · 记录、理解、实践`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
-const links = [{ path: '', label: '首页' }, { path: 'posts/', label: '文章' }, { path: 'series/', label: '系列' }, { path: 'tags/', label: '标签' }, { path: 'about/', label: '个人主页' }];
+const links = [{ path: '', label: '图谱' }, { path: 'concepts/', label: '概念' }, { path: 'posts/', label: '文章' }, { path: 'series/', label: '系列' }, { path: 'about/', label: '个人主页' }];
 ---
 <!doctype html>
 <html lang="zh-CN" data-default={sky ? "dark" : "light"} data-theme={sky ? "dark" : "light"}>
@@ -39,7 +40,7 @@ const links = [{ path: '', label: '首页' }, { path: 'posts/', label: '文章' 
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="zh_CN" />
-    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <link rel="icon" type="image/svg+xml" href={`${href('favicon.svg')}?v=2`} />
     <link rel="alternate" type="application/rss+xml" title={siteConfig.name} href={href('rss.xml')} />
   </head>
   <body class:list={{ 'home-page': home }}>

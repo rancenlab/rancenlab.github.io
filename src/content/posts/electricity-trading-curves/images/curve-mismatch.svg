@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="总电量都是 100 MWh，为什么曲线错配多花了 8,000 元？">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">总电量都是 100 MWh，为什么曲线错配多花了 8,000 元？</text>
+  <text x="32" y="58" class="sub">合同按 400 元/MWh 锁定 100 MWh，但在午间低谷买多了、晚间高峰买少了</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <!-- Left chart: Noon Low Price -->
+      <rect class="card" x="32" y="92" width="352" height="240" rx="10"/>
+      <text x="52" y="120" class="h3" fill="#2c8273">午间光伏低谷（现货价 300 元/MWh）</text>
+      <line x1="62" y1="268" x2="352" y2="268" class="axis"/>
+      <!-- Contract bar 60 -->
+      <rect x="96" y="156" width="76" height="112" rx="6" fill="#eef3fc" stroke="#4667a8" stroke-width="2"/>
+      <text x="134" y="148" text-anchor="middle" class="mono" fill="#4667a8">合同 60 MWh</text>
+      <text x="134" y="216" text-anchor="middle" class="txt">锁价 400</text>
+      <!-- Actual bar 40 -->
+      <rect x="208" y="193" width="76" height="75" rx="6" fill="#2c8273"/>
+      <text x="246" y="185" text-anchor="middle" class="mono" fill="#2c8273">实际 40 MWh</text>
+      <text x="246" y="234" text-anchor="middle" class="txt" fill="#ffffff">只用了 40</text>
+      <!-- Excess callout -->
+      <rect x="52" y="282" width="312" height="36" rx="7" fill="#fdf3ee"/>
+      <text x="208" y="304" text-anchor="middle" class="txt" fill="#b86846">多买 20 MWh 按 300 退回：每度亏 100 → <tspan font-weight="700">亏 2,000 元</tspan></text>
+
+      <!-- Right chart: Evening Peak -->
+      <rect class="card" x="416" y="92" width="352" height="240" rx="10"/>
+      <text x="436" y="120" class="h3" fill="#b86846">晚间用电高峰（现货价 700 元/MWh）</text>
+      <line x1="446" y1="268" x2="736" y2="268" class="axis"/>
+      <!-- Contract bar 40 -->
+      <rect x="480" y="193" width="76" height="75" rx="6" fill="#eef3fc" stroke="#4667a8" stroke-width="2"/>
+      <text x="518" y="185" text-anchor="middle" class="mono" fill="#4667a8">合同 40 MWh</text>
+      <text x="518" y="234" text-anchor="middle" class="txt">锁价 400</text>
+      <!-- Actual bar 60 -->
+      <rect x="592" y="156" width="76" height="112" rx="6" fill="#b86846"/>
+      <text x="630" y="148" text-anchor="middle" class="mono" fill="#b86846">实际 60 MWh</text>
+      <text x="630" y="216" text-anchor="middle" class="txt" fill="#ffffff">多用了 20</text>
+      <!-- Deficit callout -->
+      <rect x="436" y="282" width="312" height="36" rx="7" fill="#fdf3ee"/>
+      <text x="592" y="304" text-anchor="middle" class="txt" fill="#b86846">缺口 20 MWh 按 700 现买：每度多花 300 → <tspan font-weight="700">多花 6,000 元</tspan></text>
+
+      <!-- Bottom Conclusion Banner -->
+      <rect x="32" y="350" width="736" height="54" rx="10" fill="#eef3fc" stroke="#4667a8" stroke-width="1.5"/>
+      <text x="400" y="382" text-anchor="middle" class="h3" fill="#1a2138">账单结果：总量一分不差（100 = 100），但曲线错配白白多掏 <tspan fill="#b86846">2,000 + 6,000 = 8,000 元</tspan></text>
+      
+</svg>

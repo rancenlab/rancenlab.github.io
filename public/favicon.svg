@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="16" fill="#0c1527" stroke="#46ddcf" stroke-width="2"/><path d="M18 45V18h12c14 0 14 16 0 16H18m12 0 10 11" fill="none" stroke="#76efe3" stroke-width="4"/><path d="M43 46h9" stroke="#778bff" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #f6f7fb; stroke: #cfd6e6; }
+    .edge { stroke: #94a3b8; }
+    .n1 { fill: #4667a8; }
+    .n2 { fill: #2c8273; }
+    .n3 { fill: #b86846; }
+    .ring { fill: #ecf8f5; stroke: #2c8273; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0e1322; stroke: #29354d; }
+      .edge { stroke: #64748b; }
+      .n1 { fill: #7aa2f7; }
+      .n2 { fill: #5cc8b5; }
+      .n3 { fill: #e29578; }
+      .ring { fill: #132a2c; stroke: #5cc8b5; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="16" stroke-width="2.5"/>
+  <path class="edge" d="M20 42 L32 22 L46 38 M20 42 L46 38" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ring" cx="32" cy="22" r="8" stroke-width="3"/>
+  <circle class="n2" cx="32" cy="22" r="3"/>
+  <circle class="n1" cx="20" cy="42" r="6"/>
+  <circle class="n3" cx="46" cy="38" r="6"/>
+</svg>

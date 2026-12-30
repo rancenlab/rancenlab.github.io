@@ -11,6 +11,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit } from 'unist-util-visit';
 import { loadEnv } from 'vite';
 import { projectRoot, readContent } from './content-files.mjs';
+import { replaceWikilinksInMarkdown } from '../src/lib/wikilinks.mjs';
 
 const [slug, ...options] = process.argv.slice(2);
 if (!slug) throw new Error('用法：npm run export:post -- article-slug [--allow-draft]');
@@ -23,8 +24,13 @@ const environment = { ...loadEnv('production', projectRoot, ''), ...process.env 
 const origin = new URL(environment.SITE_URL || 'http://localhost:4321');
 const base = `/${(environment.BASE_PATH || '').replace(/^\/+|\/+$/g, '')}`.replace(/\/$/, '');
 const canonical = new URL(`${base}/posts/${slug}/`, origin).href;
+const titleMap = new Map(posts.map((entry) => [entry.data.slug, entry.data.title]));
+const normalizedBody = replaceWikilinksInMarkdown(post.body, {
+  resolveUrl: (targetSlug) => new URL(`${base}/posts/${targetSlug}/`, origin).href,
+  resolveTitle: (targetSlug) => titleMap.get(targetSlug) || targetSlug,
+});
 const parser = unified().use(remarkParse).use(remarkGfm);
-const tree = parser.parse(post.body);
+const tree = parser.parse(normalizedBody);
 const output = path.join(projectRoot, 'exports', slug);
 const directory = await realpath(path.dirname(post.file));
 const images = [];
@@ -76,6 +82,7 @@ const manifest = {
   description: post.data.description,
   series: post.data.series || null,
   order: post.data.order || null,
+  concepts: post.data.concepts || [],
   draft: post.data.draft,
   canonical,
   exportedAt: new Date().toISOString(),

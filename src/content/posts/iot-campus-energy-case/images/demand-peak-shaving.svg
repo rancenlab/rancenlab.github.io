@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="15 分钟最大需量红线：错峰启动如何省下数万元基本电费？">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">15 分钟最大需量红线：错峰启动如何省下数万元基本电费？</text>
+  <text x="32" y="58" class="sub">周一 08:30 冷机与两台空压机同时满载把 15 分钟均值顶到 1,360 kW，击穿 1,200 kW 红线</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <line x1="76" y1="322" x2="752" y2="322" class="axis"/>
+      <line x1="76" y1="100" x2="76" y2="322" class="axis"/>
+      <line x1="76" y1="168" x2="752" y2="168" stroke="#b86846" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="66" y="172" text-anchor="end" class="mono" fill="#b86846">1,200 kW</text>
+      <text x="748" y="160" text-anchor="end" class="mono" fill="#b86846">合同需量红线（超标整月罚钱）</text>
+
+      <line x1="76" y1="245" x2="752" y2="245" class="grid"/>
+      <text x="66" y="249" text-anchor="end" class="muted">800 kW</text>
+
+      <!-- Before curve (breaching spike 1360 kW at 08:30) -->
+      <path d="M 90 278 C 160 270, 210 245, 250 185 L 295 112 C 315 104, 345 148, 395 186 L 560 198 L 730 238" fill="none" stroke="#b86846" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="300" cy="112" r="5.5" fill="#b86846"/>
+      <rect class="card" x="322" y="92" width="218" height="46" rx="8"/>
+      <text x="334" y="112" class="mono" fill="#b86846">改造前峰值：1,360 kW</text>
+      <text x="334" y="130" class="muted">超红线 160 kW → 触发整月需量惩罚</text>
+
+      <!-- After curve (pre-cooling + staggered start, capped at 1140 kW) -->
+      <path d="M 90 264 C 150 232, 200 194, 260 184 L 380 184 C 460 186, 560 196, 730 238" fill="none" stroke="#2c8273" stroke-width="3.2"/>
+      <circle cx="295" cy="184" r="5.5" fill="#2c8273"/>
+      <rect x="112" y="198" width="176" height="42" rx="7" fill="#ecf8f5" stroke="#2c8273"/>
+      <text x="200" y="216" text-anchor="middle" class="mono" fill="#2c8273">07:30 谷段提前预冷</text>
+      <text x="200" y="232" text-anchor="middle" class="muted">空压机阶梯启动，稳在 1,140 kW</text>
+
+      <!-- X-axis times -->
+      <text x="110" y="344" text-anchor="middle" class="muted">07:00</text>
+      <text x="200" y="344" text-anchor="middle" class="muted">07:45</text>
+      <text x="300" y="344" text-anchor="middle" class="mono" fill="#b86846">08:30 开工尖峰</text>
+      <text x="480" y="344" text-anchor="middle" class="muted">10:30</text>
+      <text x="680" y="344" text-anchor="middle" class="muted">14:00</text>
+
+      <!-- Legend -->
+      <line x1="170" y1="386" x2="210" y2="386" stroke="#b86846" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="218" y="390" class="txt">改造前：同时冷启动冲击红线</text>
+      <line x1="435" y1="386" x2="475" y2="386" stroke="#2c8273" stroke-width="3"/>
+      <text x="483" y="390" class="txt">改造后：预冷 + 错峰平滑削峰</text>
+      
+</svg>

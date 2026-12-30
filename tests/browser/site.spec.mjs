@@ -35,9 +35,9 @@ test("首页、导航与移动布局", async ({ page }, testInfo) => {
   });
   await page
     .getByRole("navigation", { name: "主导航" })
-    .getByRole("link", { name: "标签", exact: true })
+    .getByRole("link", { name: "概念", exact: true })
     .click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("关键词");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("核心概念");
   expect(errors).toEqual([]);
 });
 
@@ -315,25 +315,31 @@ test("功率章节内嵌用电实验，目录跟随阅读", async ({ page }, inf
   }
 });
 
-test("星空首页、星系分页、筛选与进入文章", async ({ page }, info) => {
+test("知识图谱首页、筛选、概念页与文章局部图谱", async ({ page }, info) => {
   await page.goto(target());
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator(".sky-galaxy")).toHaveCount(3);
-  await expect(page.locator(".sky-count")).toContainText("62 颗星");
+  await expect(page.locator(".kg-canvas")).toBeVisible();
+  await expect(page.locator("[data-kg-stats]")).toContainText("62");
+  await expect(page.locator("[data-kg-stats]")).toContainText("16");
   await page.screenshot({
     path: "artifacts/home-" + info.project.name + ".png",
     fullPage: true,
   });
-  await page.locator("[data-view-action=in]").click();
-  await expect(page.locator("[data-view-scale]")).toHaveText("110%");
-  await page.locator("[data-view-action=reset]").click();
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page
-    .locator(".sky-galaxy-entry[data-enter-galaxy=electricity-trading]")
-    .click();
-  await page.locator('[data-article-direction="1"]').click();
-  await expect(page.locator(".galaxy-article-star")).toHaveCount(2);
-  await page.locator("[data-galaxy-search]").fill("电网基础");
-  await page.locator(".galaxy-article-star").click();
+  await page.locator('[data-graph-action="in"]').click();
+  await page.locator('[data-graph-action="reset"]').click();
+  await page.locator('[data-kg-filter="bridge"]').click();
+  await expect(page.locator('[data-kg-filter="bridge"]')).toHaveClass(/active/);
+  await page.locator('[data-kg-filter="all"]').click();
+  await page.locator("[data-kg-search]").fill("电网基础");
+  await page.locator("[data-kg-search]").press("Enter");
+  await expect(page.locator(".kg-inspector")).toBeVisible();
+  await expect(page.locator("[data-kg-title]")).toContainText("电网基础");
+  await page.locator("[data-kg-open]").click();
   await expect(page).toHaveURL(/power-grid-basics\/$/);
+  await expect(page.locator(".local-graph-canvas")).toBeVisible();
+  await expect(page.locator(".concept-pill").first()).toBeVisible();
+  await page.goto(target("concepts/"));
+  await expect(page.locator(".concept-card")).toHaveCount(16);
+  await page.locator(".concept-card").first().click();
+  await expect(page.locator(".local-graph-canvas")).toBeVisible();
 });

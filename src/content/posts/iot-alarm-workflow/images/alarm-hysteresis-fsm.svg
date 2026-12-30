@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="治好“告警风暴”的两把工程手术刀：迟滞防抖 & 拓扑抑制">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">治好“告警风暴”的两把工程手术刀：迟滞防抖 & 拓扑抑制</text>
+  <text x="32" y="58" class="sub">左图消除阈值边缘反复横跳的毛刺；右图在父网关断网时自动折叠下游 50 台子设备雪崩告警</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <!-- Left: Hysteresis -->
+      <rect class="card" x="32" y="94" width="366" height="292" rx="12"/>
+      <text x="50" y="122" class="h3">① 迟滞死区（Hysteresis）+ 持续窗口</text>
+      <line x1="62" y1="304" x2="376" y2="304" class="axis"/>
+      <line x1="62" y1="146" x2="62" y2="304" class="axis"/>
+
+      <!-- Deadband shaded -->
+      <rect x="62" y="192" width="314" height="44" fill="#eef3fc"/>
+      <line x1="62" y1="192" x2="376" y2="192" stroke="#b86846" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <line x1="62" y1="236" x2="376" y2="236" stroke="#2c8273" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <text x="372" y="186" text-anchor="end" class="mono" fill="#b86846">触发线 30 ℃</text>
+      <text x="372" y="252" text-anchor="end" class="mono" fill="#2c8273">恢复线 28 ℃</text>
+      <text x="218" y="218" text-anchor="middle" class="muted">2 ℃ 死区（维持原状态不抖动）</text>
+
+      <!-- Signal waveform -->
+      <path d="M 68 272 L 106 250 L 138 176 L 160 206 L 182 170 L 210 174 L 245 212 L 280 202 L 315 262 L 368 276" fill="none" stroke="#4667a8" stroke-width="2.6"/>
+      <circle cx="138" cy="176" r="5" fill="#b86846"/>
+      <text x="138" y="164" text-anchor="middle" class="mono" fill="#b86846">触发告警</text>
+      <circle cx="305" cy="242" r="5" fill="#2c8273"/>
+      <text x="315" y="276" text-anchor="middle" class="mono" fill="#2c8273">真正恢复</text>
+
+      <text x="50" y="340" class="txt">• 单阈值 30℃：曲线上下波动会连发 6 条垃圾告警</text>
+      <text x="50" y="362" class="txt">• 30℃ 触发 / 28℃ 恢复：整个过程只精准告警 1 次</text>
+
+      <!-- Right: Topology Suppression -->
+      <rect class="card" x="418" y="94" width="350" height="292" rx="12"/>
+      <text x="436" y="122" class="h3">② 拓扑根因抑制（父断子静音）</text>
+
+      <!-- Parent Gateway -->
+      <rect x="526" y="146" width="134" height="52" rx="8" fill="#fdf3ee" stroke="#b86846" stroke-width="2"/>
+      <text x="593" y="169" text-anchor="middle" class="h3" fill="#b86846">父网关 gw-A01</text>
+      <text x="593" y="187" text-anchor="middle" class="mono" fill="#b86846">断网离线（根因）</text>
+
+      <!-- Lines to children -->
+      <line x1="593" y1="198" x2="482" y2="246" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="593" y1="198" x2="593" y2="246" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="593" y1="198" x2="704" y2="246" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <!-- Child devices muted -->
+      <rect x="438" y="246" width="88" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+      <text x="482" y="266" text-anchor="middle" class="muted">电表 #01</text>
+      <text x="482" y="282" text-anchor="middle" class="muted">通知已抑制</text>
+
+      <rect x="549" y="246" width="88" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+      <text x="593" y="266" text-anchor="middle" class="muted">电表 #02</text>
+      <text x="593" y="282" text-anchor="middle" class="muted">通知已抑制</text>
+
+      <rect x="660" y="246" width="88" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+      <text x="704" y="266" text-anchor="middle" class="muted">...共 50 台</text>
+      <text x="704" y="282" text-anchor="middle" class="muted">状态保留</text>
+
+      <rect x="436" y="310" width="314" height="58" rx="8" fill="#ecf8f5"/>
+      <text x="450" y="332" class="txt" fill="#2c8273">值班员只收到 <tspan font-weight="700">1 条根因工单</tspan>（而非 51 条轰炸），</text>
+      <text x="450" y="352" class="txt" fill="#2c8273">且网关恢复后若某电表仍离线，立即释放真故障！</text>
+      
+</svg>

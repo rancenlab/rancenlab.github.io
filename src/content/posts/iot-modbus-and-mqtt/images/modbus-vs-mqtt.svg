@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="Modbus（主从轮询）vs MQTT（发布/订阅 + 心跳遗嘱）">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">Modbus（主从轮询）vs MQTT（发布/订阅 + 心跳遗嘱）</text>
+  <text x="32" y="58" class="sub">两种完全不同的通信哲学：一个像点名查岗，一个像带在线状态广播的消息邮局</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <!-- Left: Modbus -->
+      <rect class="card" x="32" y="94" width="356" height="282" rx="12"/>
+      <rect x="32" y="94" width="356" height="32" rx="10" fill="#eef3fc"/>
+      <text x="50" y="115" class="h3" fill="#4667a8">Modbus：主站逐个点名（请求 / 响应）</text>
+
+      <rect class="card" x="54" y="148" width="90" height="46" rx="8" stroke="#4667a8"/>
+      <text x="99" y="176" text-anchor="middle" class="h3">网关主站</text>
+
+      <rect class="card" x="266" y="140" width="96" height="34" rx="7"/>
+      <text x="314" y="162" text-anchor="middle" class="txt">从站 01（电表）</text>
+      <rect class="card" x="266" y="186" width="96" height="34" rx="7"/>
+      <text x="314" y="208" text-anchor="middle" class="txt">从站 02（水表）</text>
+
+      <line x1="144" y1="158" x2="260" y2="152" stroke="#4667a8" stroke-width="2" marker-end="url(#arr-blue)"/>
+      <text x="202" y="146" text-anchor="middle" class="muted">问：读 0x0000</text>
+      <line x1="262" y1="168" x2="148" y2="174" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-slate)"/>
+      <text x="202" y="186" text-anchor="middle" class="muted">答：4 字节数据</text>
+
+      <rect x="52" y="238" width="316" height="120" rx="8" fill="#fdf3ee"/>
+      <text x="66" y="260" class="mono" fill="#b86846">工程师两大经典踩坑</text>
+      <text x="66" y="284" class="txt">1. 地址偏移：文档写 40001，协议帧里实际发 0x0000</text>
+      <text x="66" y="306" class="txt">2. 字节序：32 位浮点 ABCD vs CDAB 颠倒，</text>
+      <text x="66" y="324" class="txt">   读出 3.8×10⁹ 天文数字或 0！</text>
+      <text x="66" y="346" class="muted">特点：从站绝不主动说话；适合机房内局域总线。</text>
+
+      <!-- Right: MQTT -->
+      <rect class="card" x="412" y="94" width="356" height="282" rx="12"/>
+      <rect x="412" y="94" width="356" height="32" rx="10" fill="#ecf8f5"/>
+      <text x="430" y="115" class="h3" fill="#2c8273">MQTT：Broker 邮局（发布 / 订阅）</text>
+
+      <rect class="card" x="430" y="150" width="84" height="52" rx="8" stroke="#2c8273"/>
+      <text x="472" y="174" text-anchor="middle" class="h3">网关</text>
+      <text x="472" y="192" text-anchor="middle" class="muted">Publisher</text>
+
+      <rect class="card" x="546" y="144" width="88" height="64" rx="8" fill="#ecf8f5" stroke="#2c8273" stroke-width="2"/>
+      <text x="590" y="172" text-anchor="middle" class="h3" fill="#2c8273">Broker</text>
+      <text x="590" y="192" text-anchor="middle" class="muted">主题路由</text>
+
+      <rect class="card" x="664" y="140" width="86" height="32" rx="7"/>
+      <text x="707" y="160" text-anchor="middle" class="txt">告警服务</text>
+      <rect class="card" x="664" y="182" width="86" height="32" rx="7"/>
+      <text x="707" y="202" text-anchor="middle" class="txt">时序落库</text>
+
+      <line x1="514" y1="176" x2="542" y2="176" stroke="#2c8273" stroke-width="2" marker-end="url(#arr-teal)"/>
+      <line x1="634" y1="164" x2="660" y2="156" stroke="#2c8273" stroke-width="2" marker-end="url(#arr-teal)"/>
+      <line x1="634" y1="186" x2="660" y2="196" stroke="#2c8273" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+      <rect x="432" y="238" width="316" height="120" rx="8" fill="#ecf8f5"/>
+      <text x="446" y="260" class="mono" fill="#2c8273">为什么上云选 MQTT 不用 HTTP？</text>
+      <text x="446" y="284" class="txt">• 极简 2 字节报文头，弱网省流量，双向长连接</text>
+      <text x="446" y="306" class="txt">• KeepAlive 心跳 + LWT 遗嘱：设备意外断电，</text>
+      <text x="446" y="324" class="txt">  Broker 自动向订阅方广播“我已离线”！</text>
+      <text x="446" y="346" class="muted">• 业务解耦：网关发一次，落库/大屏/告警各自订阅。</text>
+
+      <text x="400" y="404" text-anchor="middle" class="sub">黄金搭档：配电柜内用 Modbus 接旧仪表，出柜上云用边缘网关转成 MQTT。</text>
+      
+</svg>

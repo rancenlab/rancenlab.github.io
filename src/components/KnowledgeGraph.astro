@@ -1,0 +1,105 @@
+---
+import { href, type Post, type Series, type Concept } from '../lib/content';
+import { buildKnowledgeGraph } from '../lib/graph.mjs';
+import '../styles/knowledge-graph.css';
+
+interface Props {
+  posts: Post[];
+  series: Series[];
+  concepts: Concept[];
+}
+
+const { posts, series, concepts } = Astro.props;
+const graph = buildKnowledgeGraph({
+  posts,
+  series,
+  concepts,
+  base: import.meta.env.BASE_URL,
+});
+---
+<section class="kg-shell" data-kg-root aria-label="交互式知识图谱">
+  <div class="kg-canvas-wrap">
+    <canvas class="kg-canvas" aria-label="知识图谱画布，可拖动缩放，点击节点查看关联"></canvas>
+  </div>
+
+  <div class="kg-hud">
+    <header class="kg-header-card">
+      <div class="kg-eyebrow"><i></i><span>KNOWLEDGE GRAPH · 知识图谱</span></div>
+      <h1>让思考，连成网络。</h1>
+      <div class="kg-stats" data-kg-stats>
+        <span><strong>{graph.stats.posts}</strong> 篇文章</span>
+        <span>·</span>
+        <span><strong>{graph.stats.concepts}</strong> 个核心概念</span>
+        <span>·</span>
+        <span><strong>{graph.stats.bridges}</strong> 座跨界桥梁</span>
+        <span>·</span>
+        <span><strong>{graph.stats.edges}</strong> 条关联</span>
+      </div>
+    </header>
+
+    <div class="kg-controls-card">
+      <div class="kg-search-row">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
+        </svg>
+        <input type="search" data-kg-search placeholder="搜索文章、概念或标签（回车定位）…" aria-label="搜索图谱节点" />
+        <button type="button" data-kg-clear hidden aria-label="清空搜索">×</button>
+      </div>
+      <div class="kg-filters" role="group" aria-label="领域筛选">
+        <button type="button" class="kg-filter-btn active" data-kg-filter="all">全部图谱</button>
+        <button type="button" class="kg-filter-btn" data-kg-filter="electricity"><i style="background:#5b7bb8"></i>电力交易</button>
+        <button type="button" class="kg-filter-btn" data-kg-filter="iot"><i style="background:#cc7f5e"></i>物联网</button>
+        <button type="button" class="kg-filter-btn" data-kg-filter="bridge"><i style="background:#3c9686"></i>跨界桥梁</button>
+        <button type="button" class="kg-filter-btn" data-kg-filter="concepts">仅核心概念</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kg-tooltip" hidden></div>
+
+  <aside class="kg-inspector" hidden aria-label="节点详情">
+    <div class="kg-inspector-head">
+      <span class="kg-badge" data-kg-badge></span>
+      <button type="button" class="kg-close-btn" data-kg-close aria-label="关闭详情">×</button>
+    </div>
+    <div class="kg-inspector-body">
+      <h2 class="kg-inspector-title" data-kg-title></h2>
+      <p class="kg-inspector-desc" data-kg-desc></p>
+      <div class="kg-inspector-meta" data-kg-meta></div>
+      <div class="kg-inspector-actions">
+        <a class="kg-primary-btn" data-kg-open href={href('posts/')}>阅读全文 ↗</a>
+        <button type="button" class="kg-secondary-btn" data-kg-path hidden>高亮前置学习路径</button>
+      </div>
+      <div data-kg-rels></div>
+    </div>
+  </aside>
+
+  <div class="kg-bottom-bar">
+    <div class="kg-legend" aria-label="图例说明">
+      <span class="kg-legend-item"><i class="kg-dot" style="background:#5b7bb8"></i>电力交易</span>
+      <span class="kg-legend-item"><i class="kg-dot" style="background:#cc7f5e"></i>物联网</span>
+      <span class="kg-legend-item"><i class="kg-dot concept"></i>跨界概念枢纽</span>
+      <span class="kg-legend-item"><i class="kg-line-sample"></i>前置依赖</span>
+      <span class="kg-legend-item"><i class="kg-line-sample dashed"></i>延伸/引用</span>
+      <label class="kg-toggle-label"><input type="checkbox" data-kg-seq />显示系列顺序线</label>
+    </div>
+
+    <div class="kg-viewport-bar" aria-label="画布视角控制">
+      <button type="button" data-graph-action="out" aria-label="缩小图谱">−</button>
+      <output data-graph-scale aria-live="polite">100%</output>
+      <button type="button" data-graph-action="in" aria-label="放大图谱">＋</button>
+      <button type="button" data-graph-action="reset">复位</button>
+      <div class="kg-quick-links">
+        <a href={href('concepts/')}>概念总览 ↗</a>
+        <a href={href('posts/')}>全部文章 ↗</a>
+        <a href={href('studio/')}>工作台 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" id="kg-data" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  import '../scripts/knowledge-graph';
+</script>

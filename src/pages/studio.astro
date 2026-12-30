@@ -8,7 +8,7 @@ const {posts,series}=await getContent();
 const published=posts.filter(p=>!p.data.draft);
 const latest=published[0];
 const routes=[
- ['电力交易','electricity-trading',352,102],['市场结构','electricity-market-structure',540,102],['负荷预测','electricity-trading-forecast',740,102],['现货交易','electricity-trading-spot',935,102],
+ ['电力交易','electricity-trading',352,102],['交易产品','electricity-trading-products',540,102],['负荷预测','electricity-trading-forecast',740,102],['现货交易','electricity-trading-spot',935,102],
  ['物联网','internet-of-things',498,450],['数据采集','iot-data-journey',654,450],['边缘网关','iot-edge-gateway',819,450],['远程控制','iot-remote-control',984,450],
  ['关于我','about',165,582],['实验室','lab',530,582],['日常手记','notes',862,582]
 ] as const;

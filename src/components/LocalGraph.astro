@@ -1,0 +1,29 @@
+---
+import { href } from '../lib/content';
+import '../styles/knowledge-graph.css';
+
+interface Props {
+  centerId: string;
+  localGraph: {
+    centerId: string;
+    nodes: any[];
+    edges: any[];
+  };
+}
+
+const { centerId, localGraph } = Astro.props;
+---
+{localGraph.nodes.length > 1 && (
+  <section class="local-graph-card" data-local-graph aria-label="局部知识图谱">
+    <div class="local-graph-head">
+      <span>局部知识图谱</span>
+      <a href={`${href()}?focus=${encodeURIComponent(centerId)}`}>全局定位 ↗</a>
+    </div>
+    <canvas class="local-graph-canvas" aria-label="当前节点的局部关联图谱"></canvas>
+    <p class="local-graph-hint">共 {localGraph.nodes.length - 1} 个相邻节点 · 点击节点直接漫游</p>
+    <script type="application/json" set:html={JSON.stringify(localGraph).replace(/</g, '\\u003c')} />
+  </section>
+)}
+<script>
+  import '../scripts/local-graph';
+</script>

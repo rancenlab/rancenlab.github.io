@@ -1,0 +1,380 @@
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.bento-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-theme="light"] .bento-card {
+  box-shadow: 0 2px 12px rgba(26, 33, 56, 0.04);
+}
+
+.bento-dot-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Grid Spans */
+.bento-hero { grid-column: span 8; justify-content: space-between; min-height: 290px; }
+.bento-atlas { grid-column: span 4; justify-content: space-between; }
+.bento-bio { grid-column: span 5; }
+.bento-principles { grid-column: span 7; }
+.bento-recent { grid-column: span 7; }
+.bento-connect { grid-column: span 5; justify-content: space-between; }
+
+/* Hero Identity */
+.bento-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.about-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-monogram-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 700 26px var(--mono);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel-raised));
+}
+
+.about-monogram-badge img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.about-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+
+.about-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3c9686;
+  box-shadow: 0 0 0 3px rgba(60, 150, 134, 0.2);
+}
+
+[data-theme="dark"] .about-status i {
+  background: #5cc8b5;
+  box-shadow: 0 0 0 3px rgba(92, 200, 181, 0.22);
+}
+
+.bento-hero h1 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  margin-top: 6px;
+}
+
+.bento-hero-tagline {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+.bento-hero-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.bento-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Knowledge Atlas Fingerprint Card */
+.atlas-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.atlas-stat {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.atlas-stat strong {
+  display: block;
+  font: 600 24px/1.2 var(--mono);
+  color: var(--ink);
+}
+
+.atlas-stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.domain-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--soft);
+  gap: 2px;
+}
+
+.domain-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.domain-bar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.domain-bar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.domain-bar-legend b {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.bridge-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bridge-chips a {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #3c9686 35%, var(--line));
+  background: color-mix(in srgb, #3c9686 8%, var(--paper));
+  color: var(--ink);
+  font-size: 11px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.bridge-chips a:hover {
+  border-color: #3c9686;
+  transform: translateY(-1px);
+}
+
+/* Bio Card */
+.bento-bio h2,
+.bento-principles h2,
+.bento-recent h2,
+.bento-connect h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.bento-bio p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.bio-quote-strip {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  font: 11px/1.6 var(--mono);
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+/* Principles 3-up Cards */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex: 1;
+}
+
+.principle-tile {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tile-accent, var(--accent));
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.principle-tile > span {
+  font: 600 12px var(--mono);
+  color: var(--tile-accent, var(--accent));
+}
+
+.principle-tile h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.principle-tile p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Recent Writing */
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.recent-item:hover {
+  border-color: var(--accent);
+  transform: translateX(2px);
+}
+
+.recent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.recent-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-item time {
+  font: 11px var(--mono);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.recent-item b {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* Connect Card */
+.connect-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.connect-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.16s ease;
+}
+
+.connect-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.connect-link small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .bento-hero,
+  .bento-atlas,
+  .bento-bio,
+  .bento-principles,
+  .bento-recent,
+  .bento-connect {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 680px) {
+  .bento-card {
+    padding: 20px;
+  }
+
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recent-item-title {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Unified Knowledge Atlas Design System (Dark & Light)
+   Harmonizes Header, Graph, Concepts, Series, Posts, Articles, Tags & About
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --paper: #070912;
+  --panel: #0e1322;
+  --panel-raised: #141b2f;
+  --ink: #edf2ff;
+  --muted: #93a1be;
+  --accent: #5ea3ff;
+  --accent-strong: #3b82f6;
+  --accent-bridge: #2dd4bf;
+  --accent-warm: #f6ad55;
+  --green: #5ea3ff;
+  --blue: #79b8ff;
+  --line: rgba(148, 176, 218, 0.16);
+  --line-strong: rgba(148, 176, 218, 0.28);
+  --soft: rgba(148, 176, 218, 0.08);
+  --radius-card: 12px;
+  --radius-pill: 999px;
+}
+
+:root[data-theme="light"] {
+  --paper: #f6f7fb;
+  --panel: #ffffff;
+  --panel-raised: #eef1f8;
+  --ink: #1a2138;
+  --muted: #5b657e;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-bridge: #0d9488;
+  --accent-warm: #d97706;
+  --green: #2563eb;
+  --blue: #2563eb;
+  --line: #dde2ef;
+  --line-strong: #c5cde0;
+  --soft: #eef1f8;
+}
+
+/* Base Canvas */
+html[data-theme] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: var(--ink);
+}
+
+/* Unified Frosted Header & Brand */
+html[data-theme] .site-header {
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme] .brand {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+html[data-theme] .brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  transform: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--panel)), var(--panel-raised));
+  color: var(--ink);
+  font: 700 20px var(--mono);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="light"] .brand-icon {
+  background: linear-gradient(135deg, #eff6ff, #ffffff);
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.10);
+}
+
+html[data-theme] .header-inner nav a {
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+html[data-theme] .header-inner nav a:hover {
+  color: var(--ink);
+}
+
+html[data-theme] .header-inner nav a.active {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+  box-shadow: none;
+}
+
+html[data-theme] :is(.search-link, .theme-toggle) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+}
+
+html[data-theme] :is(.search-link, .theme-toggle):hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--panel-raised);
+}
+
+/* Unified Eyebrows, Links & Buttons */
+html[data-theme] .eyebrow {
+  color: var(--accent-bridge);
+  font: 600 10px/1.6 var(--mono);
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+html[data-theme] .title-dot,
+html[data-theme] .text-link {
+  color: var(--accent);
+}
+
+html[data-theme] .button,
+html[data-theme] .kg-primary-btn {
+  background: var(--accent-strong);
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-strong) 25%, transparent);
+}
+
+html[data-theme] .button:hover,
+html[data-theme] .kg-primary-btn:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+html[data-theme] .secondary-button {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+html[data-theme] .secondary-button:hover {
+  border-color: var(--accent);
+  background: var(--panel-raised);
+}
+
+/* Unified Cards across Series, Concepts, Tags, Search, About & Subscribe */
+html[data-theme] :is(
+  .series-card,
+  .concept-card,
+  .reading-note,
+  .subscribe-banner,
+  .profile-info,
+  .profile-contact,
+  .subscription-card,
+  .series-intro,
+  .search-panel,
+  .tag-grid a,
+  .chapter-navigation a,
+  .local-graph-card,
+  .article-graph-strip
+) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+html[data-theme="light"] :is(
+  .series-card,
+  .concept-card,
+  .subscribe-banner,
+  .profile-info,
+  .profile-contact,
+  .subscription-card,
+  .series-intro,
+  .search-panel,
+  .tag-grid a,
+  .chapter-navigation a,
+  .local-graph-card
+) {
+  box-shadow: 0 2px 10px rgba(26, 33, 56, 0.04);
+}
+
+html[data-theme] .series-card:after {
+  background: var(--accent);
+  box-shadow: none;
+  height: 2px;
+  width: 48px;
+}
+
+html[data-theme] :is(.series-card, .concept-card, .tag-grid a, .chapter-navigation a):hover {
+  border-color: var(--accent);
+}
+
+html[data-theme] .series-mark span {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  background: var(--panel-raised);
+}
+
+html[data-theme] .series-mark b,
+html[data-theme] .chapter-number,
+html[data-theme] .entry-number,
+html[data-theme] .profile-stats strong,
+html[data-theme] .principle-list article > span {
+  color: var(--accent);
+}
+
+html[data-theme] .post-card:hover {
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+html[data-theme] :is(.tag-row a, .tag-row > span, .filter-row a) {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+}
+
+html[data-theme] :is(.tag-row a:hover, .filter-row a:hover, .filter-row a.selected) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+}
+
+/* Unified Article Typography & Backlinks */
+.reader-tools progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+html[data-theme] .article .prose h2 {
+  text-decoration: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+html[data-theme] .article .prose h3 {
+  color: var(--ink);
+}
+
+html[data-theme] .article .prose a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+html[data-theme] .article .prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+html[data-theme] .article .prose blockquote {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  border-radius: 0 8px 8px 0;
+}
+
+html[data-theme] .article .prose blockquote:is([data-kind="总结"], [data-kind="核心观点"]) {
+  border-left-color: var(--accent-bridge);
+}
+
+html[data-theme] .article .prose blockquote:is([data-kind="警告"], [data-kind="注意"]) {
+  border-left-color: var(--accent-warm);
+}
+
+html[data-theme] .article .prose code {
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+html[data-theme] .article .prose pre code {
+  background: none;
+  border: 0;
+  color: inherit;
+}
+
+/* Clean Backlinks & Connections Section (remove legacy studio timeline dots) */
+html[data-theme] .connections {
+  margin: 40px 0 0;
+  border-left: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme] .connections > strong {
+  display: none;
+}
+
+html[data-theme] .connections :is(strong, a)::before {
+  display: none;
+  content: none;
+}
+
+html[data-theme] .connections h2 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin: 22px 0 10px;
+}
+
+html[data-theme] .connections h2:first-of-type {
+  margin-top: 0;
+}
+
+html[data-theme] .connections > a:not(.backlink-card) {
+  display: block;
+  padding: 11px 14px;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+html[data-theme] .connections > a:not(.backlink-card):hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Unified Concept & Prereq Pills */
+html[data-theme] .concept-pill {
+  border: 1px solid color-mix(in srgb, var(--accent-bridge) 42%, transparent);
+  background: color-mix(in srgb, var(--accent-bridge) 10%, var(--panel));
+  color: var(--accent-bridge);
+}
+
+html[data-theme] .prereq-pill {
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  color: var(--accent);
+}
+
+/* Unified Footer */
+html[data-theme] .site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+html[data-theme] .site-footer strong {
+  color: var(--ink);
+}
+
+/* Search Input Unified */
+html[data-theme] .search-input-wrap {
+  background: var(--paper);
+  border-color: var(--line-strong);
+}
+
+html[data-theme] .search-input-wrap > span {
+  color: var(--accent);
+}

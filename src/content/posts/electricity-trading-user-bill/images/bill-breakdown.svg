@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="0.40 元交易价，怎样一步步变成 0.70 元到户账单？">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">0.40 元交易价，怎样一步步变成 0.70 元到户账单？</text>
+  <text x="32" y="58" class="sub">以 100,000 kWh 月度账单为例：电能量只是“菜钱”，其余五项就像配送费、月租与公共维护分摊</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <!-- Stacked Horizontal Bar -->
+      <text x="32" y="108" class="h3">总电费 70,000 元（综合到户均价 0.70 元/kWh）</text>
+      <rect x="32" y="122" width="420" height="44" rx="6" fill="#4667a8"/>
+      <text x="242" y="149" text-anchor="middle" class="mono" fill="#ffffff">电能量电费 40,000 元 (0.40)</text>
+
+      <rect x="456" y="122" width="126" height="44" rx="6" fill="#2c8273"/>
+      <text x="519" y="149" text-anchor="middle" class="mono" fill="#ffffff">电度输配 12k</text>
+
+      <rect x="586" y="122" width="96" height="44" rx="6" fill="#b86846"/>
+      <text x="634" y="149" text-anchor="middle" class="mono" fill="#ffffff">容需量 10k</text>
+
+      <rect x="686" y="122" width="82" height="44" rx="6" fill="#695ea3"/>
+      <text x="727" y="149" text-anchor="middle" class="mono" fill="#ffffff">其余 8k</text>
+
+      <!-- 4 Explanation Cards -->
+      <rect class="card" x="32" y="190" width="174" height="148" rx="10"/>
+      <rect x="32" y="190" width="174" height="4" rx="2" fill="#4667a8"/>
+      <text x="46" y="218" class="h3">1. 电能量电费</text>
+      <text x="46" y="238" class="mono" fill="#4667a8">类比：买菜钱</text>
+      <text x="46" y="262" class="txt">市场化竞争形成，</text>
+      <text x="46" y="280" class="txt">售电公司报的 0.40</text>
+      <text x="46" y="298" class="txt">通常只包含这一项。</text>
+
+      <rect class="card" x="219" y="190" width="174" height="148" rx="10"/>
+      <rect x="219" y="190" width="174" height="4" rx="2" fill="#2c8273"/>
+      <text x="233" y="218" class="h3">2. 电度输配电费</text>
+      <text x="233" y="238" class="mono" fill="#2c8273">类比：按斤配送费</text>
+      <text x="233" y="262" class="txt">电网政府核定价，</text>
+      <text x="233" y="280" class="txt">按实际用电量收，</text>
+      <text x="233" y="298" class="txt">不能找售电公司砍价。</text>
+
+      <rect class="card" x="406" y="190" width="174" height="148" rx="10"/>
+      <rect x="406" y="190" width="174" height="4" rx="2" fill="#b86846"/>
+      <text x="420" y="218" class="h3">3. 容（需）量基本费</text>
+      <text x="420" y="238" class="mono" fill="#b86846">类比：固定月租/保底</text>
+      <text x="420" y="262" class="txt">按变压器容量 kVA 或</text>
+      <text x="420" y="280" class="txt">月最大需量 kW 计费；</text>
+      <text x="420" y="298" class="txt">用电减半它仍固定！</text>
+
+      <rect class="card" x="593" y="190" width="175" height="148" rx="10"/>
+      <rect x="593" y="190" width="175" height="4" rx="2" fill="#695ea3"/>
+      <text x="607" y="218" class="h3">4. 线损+系统+基金</text>
+      <text x="607" y="238" class="mono" fill="#695ea3">类比：洒汤+维护+税</text>
+      <text x="607" y="262" class="txt">输送发热损耗、煤电</text>
+      <text x="607" y="280" class="txt">容量/抽蓄分摊以及</text>
+      <text x="607" y="298" class="txt">政府性基金及附加。</text>
+
+      <rect x="32" y="356" width="736" height="48" rx="9" fill="#fdf3ee" stroke="#b86846" stroke-width="1.2"/>
+      <text x="400" y="385" text-anchor="middle" class="txt" fill="#1a2138"><tspan font-weight="700" fill="#b86846">反直觉真相：</tspan>工厂用电减半时，总电费降了，但 10,000 元固定容需量费摊到更少度数上 → 综合单价反从 0.70 涨到 0.78 元！</text>
+      
+</svg>

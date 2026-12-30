@@ -1,14 +1,19 @@
 ---
 import { render } from 'astro:content';
 import EnergyLab from '../../components/EnergyLab.astro';
+import LocalGraph from '../../components/LocalGraph.astro';
 import Base from '../../layouts/Base.astro';
-import { getContent, chapters, href, postHref, seriesHref, tagHref, dateLabel, readingTime } from '../../lib/content';
+import { getContent, chapters, href, postHref, seriesHref, conceptHref, dateLabel, readingTime } from '../../lib/content';
+import { buildConceptLookup } from '../../lib/content-schema.mjs';
+import { buildKnowledgeGraph, getLocalGraph, getBacklinksWithContext } from '../../lib/graph.mjs';
+
 export async function getStaticPaths() {
   const { posts } = await getContent();
   return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
 }
+
 const { post } = Astro.props;
-const { posts, series } = await getContent();
+const { posts, series, concepts } = await getContent();
 const currentSeries = series.find((item) => item.data.slug === post.data.series);
 const list = currentSeries ? chapters(posts, currentSeries.data.slug) : [];
 const position = list.findIndex((item) => item.data.slug === post.data.slug);
@@ -16,16 +21,45 @@ const previous = list[position - 1];
 const next = list[position + 1];
 const { Content, headings } = await render(post);
 const diary = !currentSeries && post.data.tags.some(tag => ['生活','随笔','日常'].includes(tag));
-const mentions = (a: typeof post,b: typeof post) => a.body?.includes('../'+b.data.slug+'/') || a.body?.includes('/posts/'+b.data.slug+'/');
-const others = posts.filter(p => p.id !== post.id && !p.data.draft);
-const incoming = others.filter(p => mentions(p,post));
-const related = others.filter(p => !incoming.includes(p)).map(p => ({
-  p, score: (mentions(post,p) ? 100 : 0) + p.data.tags.filter(t => post.data.tags.includes(t)).length
-})).filter(r => r.score).sort((a,b) => b.score-a.score).slice(0,4);
+
+const conceptLookup = buildConceptLookup(concepts.map((c) => c.data));
+const postConcepts = (post.data.concepts || [])
+  .map((name) => conceptLookup.get(name))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+const prereqPosts = (post.data.prerequisites || [])
+  .map((slug) => posts.find((p) => p.data.slug === slug))
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+const graph = buildKnowledgeGraph({ posts, series, concepts, base: import.meta.env.BASE_URL });
+const centerId = `post:${post.data.slug}`;
+const localGraph = getLocalGraph(graph, centerId, { depth: 1, maxNodes: 16 });
+const backlinks = getBacklinksWithContext(post.data.slug, posts);
+const backlinkSlugs = new Set(backlinks.map((b) => b.slug));
+
+const mentions = (a: typeof post, b: typeof post) =>
+  a.body?.includes('../' + b.data.slug + '/') ||
+  a.body?.includes('/posts/' + b.data.slug + '/') ||
+  a.body?.includes(`[[${b.data.slug}`) ||
+  (a.data.related || []).includes(b.data.slug);
+
+const others = posts.filter((p) => p.id !== post.id && !p.data.draft);
+const related = others
+  .filter((p) => !backlinkSlugs.has(p.data.slug))
+  .map((p) => ({
+    p,
+    score:
+      (mentions(post, p) ? 100 : 0) +
+      (p.data.concepts || []).filter((c) => (post.data.concepts || []).includes(c)).length * 10 +
+      p.data.tags.filter((t) => post.data.tags.includes(t)).length,
+  }))
+  .filter((r) => r.score)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 4);
+
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 <Base title={post.data.title} description={post.data.description} article noindex={post.data.draft}>
-  <div class="breadcrumb" data-pagefind-ignore><a href={href('posts/')}>全部文章</a><span>/</span>{currentSeries ? <a href={seriesHref(currentSeries)}>{currentSeries.data.title}</a> : <span>独立手记</span>}</div>
+  <div class="breadcrumb" data-pagefind-ignore><a href={href()}>知识图谱</a><span>/</span><a href={href('posts/')}>全部文章</a><span>/</span>{currentSeries ? <a href={seriesHref(currentSeries)}>{currentSeries.data.title}</a> : <span>独立手记</span>}</div>
   {post.data.draft && <div class="draft-notice" data-pagefind-ignore>本地草稿预览 · 此文章不会进入生产网站、搜索或 RSS。公开仓库中的原稿仍然可见。</div>}
   <div class="reader-tools" data-pagefind-ignore>
     <progress max="1" value="0" aria-label="阅读进度"></progress>
@@ -45,19 +79,54 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
   <div class:list={['article-layout',{course:currentSeries,diary}]}>
       {currentSeries && <aside class="article-sidebar series-nav" data-pagefind-ignore><details open><summary>系列章节</summary><div class="sidebar-series"><a class="sidebar-series-title" href={seriesHref(currentSeries)}>{currentSeries.data.title} ↗</a><ol>{list.map((item) => <li><a class:list={{ current: item.data.slug === post.data.slug }} aria-current={item.data.slug === post.data.slug ? 'page' : undefined} href={postHref(item)}>{item.data.title}</a></li>)}</ol></div></details></aside>}
     <article class="article" data-pagefind-body>
-      <header class="article-header"><div class="eyebrow">{currentSeries ? `${currentSeries.data.title} / 第 ${position + 1} 篇` : 'FIELD NOTE'}</div><h1 data-pagefind-meta="title">{post.data.title}</h1><p class="article-description">{post.data.description}</p><div class="post-meta"><time datetime={post.data.publishedAt.toISOString()}>{dateLabel(post.data.publishedAt)}</time><span>·</span><span>{readingTime(post.body)} 分钟阅读</span>{post.data.updatedAt && <span>修订于 {dateLabel(post.data.updatedAt)}</span>}</div><div class="tag-row" data-pagefind-ignore>{post.data.tags.map((tag) => <a href={tagHref(tag)}># {tag}</a>)}</div></header>
+      <header class="article-header">
+        <div class="eyebrow">{currentSeries ? `${currentSeries.data.title} / 第 ${position + 1} 篇` : 'FIELD NOTE'}</div>
+        <h1 data-pagefind-meta="title">{post.data.title}</h1>
+        <p class="article-description">{post.data.description}</p>
+        <div class="post-meta"><time datetime={post.data.publishedAt.toISOString()}>{dateLabel(post.data.publishedAt)}</time><span>·</span><span>{readingTime(post.body)} 分钟阅读</span>{post.data.updatedAt && <span>修订于 {dateLabel(post.data.updatedAt)}</span>}</div>
+        <div class="tag-row" data-pagefind-ignore>{post.data.tags.map((tag) => <span># {tag}</span>)}</div>
+        {(postConcepts.length > 0 || prereqPosts.length > 0) && (
+          <div class="article-graph-strip" data-pagefind-ignore>
+            {postConcepts.length > 0 && (
+              <div class="article-graph-row">
+                <span>核心概念</span>
+                {postConcepts.map((c) => <a class="concept-pill" href={conceptHref(c)}>◎ {c.title}</a>)}
+              </div>
+            )}
+            {prereqPosts.length > 0 && (
+              <div class="article-graph-row">
+                <span>前置阅读</span>
+                {prereqPosts.map((p) => <a class="prereq-pill" href={postHref(p)}>← {p.data.title.split('：')[0]}</a>)}
+              </div>
+            )}
+          </div>
+        )}
+      </header>
       <div class="prose"><Content /></div>
       {post.data.slug==='power-grid-basics' && <aside id="energy-demo" data-pagefind-ignore><EnergyLab/></aside>}
       <div class="article-end" data-pagefind-ignore><span>— 本篇完 —</span><a href={href('subscribe/')}>通过 RSS 订阅后续更新 ↗</a></div>
       {(previous || next) && <nav class="chapter-navigation" aria-label="系列上下篇" data-pagefind-ignore>{previous ? <a href={postHref(previous)}><small>← 上一篇</small><strong>{previous.data.title}</strong></a> : <div />}{next ? <a href={postHref(next)}><small>下一篇 →</small><strong>{next.data.title}</strong></a> : <div />}</nav>}
-      {(incoming.length || related.length) ? <section class="connections" data-pagefind-ignore><strong>{post.data.title}</strong>
-        {incoming.length > 0 && <><h2>引用本文</h2>{incoming.map(p => <a href={postHref(p)}>{p.data.title}</a>)}</>}
+      {(backlinks.length || related.length) ? <section class="connections" data-pagefind-ignore><strong>{post.data.title}</strong>
+        {backlinks.length > 0 && (
+          <>
+            <h2>反向链接（引用与延伸本文）</h2>
+            {backlinks.map((item) => (
+              <a class="backlink-card" href={postHref(item.post)}>
+                <div class="backlink-card-head">
+                  <span>{item.title}</span>
+                  <small>{item.relation}</small>
+                </div>
+                {item.snippet && <p class="backlink-snippet">{item.snippet}</p>}
+              </a>
+            ))}
+          </>
+        )}
         {related.length > 0 && <><h2>关联阅读</h2>{related.map(({p}) => <a href={postHref(p)}>{p.data.title}</a>)}</>}
       </section> : null}
     </article>
     <aside class="article-sidebar" data-pagefind-ignore>
+      <LocalGraph centerId={centerId} localGraph={localGraph} />
       {toc.length > 0 && <details class="toc" open><summary>本篇目录</summary><nav aria-label="本篇目录">{toc.map((heading) => <a class:list={{ subheading: heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>)}</nav></details>}
-
     </aside>
   </div>
 </Base>

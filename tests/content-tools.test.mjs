@@ -13,6 +13,7 @@ async function fixture() {
   await cp(path.join(projectRoot, 'templates'), path.join(root, 'templates'), { recursive: true });
   await mkdir(path.join(root, 'src/lib'), { recursive: true });
   await cp(path.join(projectRoot, 'src/lib/content-schema.mjs'), path.join(root, 'src/lib/content-schema.mjs'));
+  await cp(path.join(projectRoot, 'src/lib/wikilinks.mjs'), path.join(root, 'src/lib/wikilinks.mjs'));
   await mkdir(path.join(root, 'src/content/posts'), { recursive: true });
   await mkdir(path.join(root, 'src/content/series'), { recursive: true });
   await symlink(path.join(projectRoot, 'node_modules'), path.join(root, 'node_modules'), 'dir');

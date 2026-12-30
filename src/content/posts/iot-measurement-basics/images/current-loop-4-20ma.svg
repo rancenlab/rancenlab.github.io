@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="为什么工业现场偏爱「4–20mA 电流环」而不是 0–5V？">
+  <defs>
+    <style>
+      .bg { fill: #f8f9fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
+      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
+      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .grid { stroke: #e5eaf3; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#2c8273"/>
+    </marker>
+    <marker id="arr-terra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#b86846"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
+  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="32" y="38" class="title">为什么工业现场偏爱「4–20mA 电流环」而不是 0–5V？</text>
+  <text x="32" y="58" class="sub">4mA 代表测量下限（活零点），0mA 立刻暴露断线/掉电故障；且串联回路中电流不怕长导线压降</text>
+  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  
+      <!-- Top Bar Scale -->
+      <rect class="card" x="40" y="96" width="720" height="148" rx="10"/>
+      <text x="62" y="124" class="h3">电流信号区间语义对照（以 0 ~ 100 ℃ 温度传感器为例）</text>
+
+      <!-- Fault zone 0-4mA -->
+      <rect x="62" y="144" width="136" height="44" rx="6" fill="#fdf3ee" stroke="#b86846" stroke-width="2"/>
+      <text x="130" y="170" text-anchor="middle" class="mono" fill="#b86846">0 ~ 3.6 mA · 断线/故障</text>
+
+      <!-- Normal zone 4-20mA -->
+      <rect x="206" y="144" width="414" height="44" rx="6" fill="#ecf8f5" stroke="#2c8273" stroke-width="2"/>
+      <text x="413" y="170" text-anchor="middle" class="mono" fill="#2c8273">4 mA（0 ℃ 活零点） ─────── 正常线性量程 ─────── 20 mA（100 ℃）</text>
+
+      <!-- Overrange >20mA -->
+      <rect x="628" y="144" width="110" height="44" rx="6" fill="#eef3fc" stroke="#4667a8" stroke-width="2"/>
+      <text x="683" y="170" text-anchor="middle" class="mono" fill="#4667a8">&gt; 20.5 mA 超量程</text>
+
+      <text x="130" y="214" text-anchor="middle" class="muted">剪断电线 / 传感器掉电</text>
+      <text x="242" y="214" text-anchor="middle" class="muted">12 mA = 50 ℃</text>
+      <text x="580" y="214" text-anchor="middle" class="muted">每 1 mA = 6.25 ℃</text>
+      <text x="683" y="214" text-anchor="middle" class="muted">短路 / 爆表</text>
+
+      <!-- Bottom Comparison Cards -->
+      <rect class="card" x="40" y="264" width="348" height="136" rx="10"/>
+      <rect x="40" y="264" width="348" height="4" rx="2" fill="#b86846"/>
+      <text x="58" y="294" class="h3">0–5V 电压信号的三大死穴</text>
+      <text x="58" y="320" class="txt">• 读到 0V 时，分不清是“真实 0 ℃”还是“线断了”</text>
+      <text x="58" y="344" class="txt">• 导线拉长 200 米后，线路电阻分压导致读数偏低</text>
+      <text x="58" y="368" class="txt">• 工厂变频器/强电柜电磁干扰极易叠加噪声电压</text>
+
+      <rect class="card" x="412" y="264" width="348" height="136" rx="10"/>
+      <rect x="412" y="264" width="348" height="4" rx="2" fill="#2c8273"/>
+      <text x="430" y="294" class="h3">4–20mA 电流环的两大工程优势</text>
+      <text x="430" y="320" class="txt">• 串联电路处处电流相等，几百米导线压降不影响精度</text>
+      <text x="430" y="344" class="txt">• 4mA 活零点自检：0mA 立刻触发硬件断线告警</text>
+      <text x="430" y="368" class="txt">• 两线制可直接顺带给现场变送器供电，省布线成本</text>
+      
+</svg>

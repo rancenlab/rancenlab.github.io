@@ -1,27 +1,177 @@
 ---
 import Base from '../layouts/Base.astro';
-import { href, getContent, dateLabel, postHref } from '../lib/content';
+import { href, getContent, dateLabel, postHref, conceptHref } from '../lib/content';
+import { buildKnowledgeGraph, inferPostDomain } from '../lib/graph.mjs';
 import { profile } from '../config';
-const { posts, series } = await getContent();
+import '../styles/about.css';
+
+const { posts, series, concepts } = await getContent();
 const published = posts.filter((post) => !post.data.draft);
+const graph = buildKnowledgeGraph({ posts: published, series, concepts, base: import.meta.env.BASE_URL });
 const avatarUrl = profile.avatar ? (/^https?:\/\//.test(profile.avatar) ? profile.avatar : href(profile.avatar)) : '';
+
+const electricityCount = published.filter((p) => inferPostDomain(p) === 'electricity').length;
+const iotCount = published.filter((p) => inferPostDomain(p) === 'iot').length;
+const totalDomain = Math.max(1, electricityCount + iotCount);
+const elecPct = Math.round((electricityCount / totalDomain) * 100);
+const iotPct = 100 - elecPct;
+
+const bridgeConcepts = graph.nodes.filter((n) => n.kind === 'concept' && n.domain === 'bridge');
+const principleColors = ['#5b7bb8', '#3c9686', '#cc7f5e'];
+const domainDotColor = (post: (typeof published)[number]) => {
+  const d = inferPostDomain(post);
+  return d === 'electricity' ? '#5b7bb8' : d === 'iot' ? '#cc7f5e' : '#3c9686';
+};
 ---
 <Base title={`${profile.name} 的个人主页`} description={profile.bio}>
-  <div class="breadcrumb"><a href={href()}>首页</a><span>/</span><span>个人主页</span></div>
-  <section class="profile-hero">
-    <div class="profile-avatar">{avatarUrl ? <img src={avatarUrl} alt={`${profile.name} 的头像`} width="160" height="160" /> : <span aria-label={`${profile.name} 的字母头像`}>{profile.initials}<b>_</b></span>}<i class="avatar-corner" aria-hidden="true"></i></div>
-    <div class="profile-heading"><span class="eyebrow">HELLO WORLD / ABOUT ME</span><h1>我是 <span>{profile.name}</span><span class="title-dot">.</span></h1><p>{profile.role}</p><div class="tag-row">{profile.interests.map((topic) => <span>{topic}</span>)}</div></div>
-    <div class="profile-quote"><span class="eyebrow">MY MINDSET</span><p>{profile.tagline}</p><span>STAY CURIOUS. KEEP BUILDING.</span></div>
-  </section>
-  <div class="profile-grid">
-    <div>
-      <section class="profile-section"><span class="eyebrow">01 / INTRODUCTION</span><h2>关于我</h2><p class="profile-bio">{profile.bio}</p><p class="profile-bio">我希望这些记录既能帮助自己复盘，也能成为与他人交流的起点。比起只给出一个结论，我更愿意保留问题、尝试和验证的过程。</p><div class="profile-actions"><a class="button" href={href('posts/')}>阅读我的文章 ↗</a><a class="secondary-button" href={href('series/')}>探索学习系列 →</a></div></section>
-      <section class="profile-section"><span class="eyebrow">02 / HOW I LEARN</span><h2>我的学习方式</h2><div class="principle-list">{profile.principles.map((principle, index) => <article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{principle.title}</h3><p>{principle.description}</p></div></article>)}</div></section>
-      <section class="profile-section"><span class="eyebrow">03 / RECENT WRITING</span><h2>最近发布</h2><div class="profile-entries">{published.slice(0, 3).map((post) => <a href={postHref(post)}><time>{dateLabel(post.data.publishedAt)}</time><span>{post.data.title}</span><b aria-hidden="true">↗</b></a>)}</div></section>
-    </div>
-    <aside class="profile-sidebar">
-      <section class="profile-info"><span class="eyebrow">PROFILE / 基本信息</span><dl><div><dt>名字</dt><dd>{profile.name}</dd></div><div><dt>关注</dt><dd>{profile.interests.join(' / ')}</dd></div>{profile.occupation && <div><dt>职业</dt><dd>{profile.occupation}</dd></div>}{profile.location && <div><dt>所在地</dt><dd>{profile.location}</dd></div>}</dl><div class="profile-stats"><div><strong>{String(published.length).padStart(2, '0')}</strong><span>公开文章</span></div><div><strong>{String(series.length).padStart(2, '0')}</strong><span>学习系列</span></div></div></section>
-      <section class="profile-contact"><span class="eyebrow">KEEP IN TOUCH</span><h3>保持连接</h3><p>订阅新文章，继续这场关于技术与实践的对话。</p>{profile.github && <a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>}{profile.email && <a href={`mailto:${profile.email}`}>邮件联系 ↗</a>}<a href={href('subscribe/')}>RSS 订阅 ↗</a></section>
+  <div class="breadcrumb"><a href={href()}>知识图谱</a><span>/</span><span>个人主页</span></div>
+
+  <div class="about-bento">
+    <!-- Hero Identity Card -->
+    <section class="bento-card bento-dot-bg bento-hero">
+      <div class="bento-hero-top">
+        <div class="about-monogram">
+          <div class="about-monogram-badge">
+            {avatarUrl ? <img src={avatarUrl} alt={`${profile.name} 的头像`} width="54" height="54" /> : profile.initials}
+          </div>
+          <div>
+            <span class="eyebrow">KNOWLEDGE BUILDER · ABOUT ME</span>
+            <p style="font-size:13px;color:var(--muted);margin-top:2px;">{profile.role}</p>
+          </div>
+        </div>
+        <span class="about-status"><i aria-hidden="true"></i>持续更新知识网络</span>
+      </div>
+
+      <div>
+        <h1>我是 {profile.name}<span class="title-dot">.</span></h1>
+        <p class="bento-hero-tagline">“{profile.tagline}”</p>
+      </div>
+
+      <div class="bento-hero-footer">
+        <div class="bento-actions">
+          <a class="button" href={href()}>进入知识图谱 ↗</a>
+          <a class="secondary-button" href={href('concepts/')}>核心概念枢纽</a>
+          <a class="secondary-button" href={href('posts/')}>全部文章</a>
+        </div>
+        <div class="tag-row" style="margin-top:0;">
+          {profile.interests.map((topic) => <span># {topic}</span>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- Knowledge Atlas Fingerprint Card -->
+    <aside class="bento-card bento-atlas" aria-label="知识版图统计">
+      <div>
+        <span class="eyebrow">KNOWLEDGE FINGERPRINT</span>
+        <h2 style="font-size:18px;font-weight:600;margin-top:4px;">我的知识版图</h2>
+      </div>
+
+      <div class="atlas-stat-grid">
+        <div class="atlas-stat"><strong>{graph.stats.posts}</strong><span>公开文章</span></div>
+        <div class="atlas-stat"><strong>{graph.stats.concepts}</strong><span>核心概念枢纽</span></div>
+        <div class="atlas-stat"><strong>{graph.stats.edges}</strong><span>语义连线</span></div>
+        <div class="atlas-stat"><strong>{graph.stats.bridges}</strong><span>跨界桥梁</span></div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="domain-bar" aria-label="领域分布比例">
+          <i style={`width:${elecPct}%;background:#5b7bb8;`}></i>
+          <i style={`width:${iotPct}%;background:#cc7f5e;`}></i>
+        </div>
+        <div class="domain-bar-legend">
+          <span><b style="background:#5b7bb8;"></b>电力交易 {electricityCount} 篇</span>
+          <span><b style="background:#cc7f5e;"></b>物联网 {iotCount} 篇</span>
+        </div>
+      </div>
+
+      <div>
+        <span style="display:block;font-size:11px;color:var(--muted);margin-bottom:8px;">打通两个领域的 6 座桥梁</span>
+        <div class="bridge-chips">
+          {bridgeConcepts.map((c) => <a href={conceptHref(c)}>◎ {c.title}</a>)}
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bio Card -->
+    <section class="bento-card bento-bio">
+      <span class="eyebrow">01 / INTRODUCTION</span>
+      <h2>关于我</h2>
+      <p>{profile.bio}</p>
+      <p>我希望这些记录既能帮助自己复盘，也能成为与他人交流的起点。比起只给出一个结论，我更愿意保留问题、尝试和验证的过程，并通过知识图谱把不同领域的概念彼此连结。</p>
+      {(profile.occupation || profile.location) && (
+        <div class="tag-row" style="margin-top:0;">
+          {profile.occupation && <span>{profile.occupation}</span>}
+          {profile.location && <span>{profile.location}</span>}
+        </div>
+      )}
+      <div class="bio-quote-strip">STAY CURIOUS · BUILD CONNECTIONS · KEEP SHIPPING</div>
+    </section>
+
+    <!-- Learning Principles Card -->
+    <section class="bento-card bento-principles">
+      <span class="eyebrow">02 / HOW I LEARN</span>
+      <h2>我的学习方式</h2>
+      <div class="principles-grid">
+        {profile.principles.map((principle, index) => (
+          <article class="principle-tile" style={`--tile-accent:${principleColors[index % principleColors.length]};`}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Recent Writing Card -->
+    <section class="bento-card bento-recent">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+        <div>
+          <span class="eyebrow">03 / RECENT WRITING</span>
+          <h2>最近发布</h2>
+        </div>
+        <a class="text-link" href={href('posts/')}>查看全部 {published.length} 篇 ↗</a>
+      </div>
+      <div class="recent-list">
+        {published.slice(0, 4).map((post) => (
+          <a class="recent-item" href={postHref(post)}>
+            <i class="recent-dot" style={`background:${domainDotColor(post)};`} aria-hidden="true"></i>
+            <span class="recent-item-title">{post.data.title}</span>
+            <time>{dateLabel(post.data.publishedAt)}</time>
+            <b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Connect Card -->
+    <aside class="bento-card bento-dot-bg bento-connect">
+      <div>
+        <span class="eyebrow">04 / KEEP IN TOUCH</span>
+        <h2 style="margin-top:4px;">保持连接</h2>
+        <p style="font-size:13px;line-height:1.8;color:var(--muted);margin-top:8px;">订阅新文章，或沿着知识图谱和工作台，继续这场关于技术与实践的对话。</p>
+      </div>
+      <div class="connect-links">
+        <a class="connect-link" href={href('subscribe/')}>
+          <span>RSS 订阅更新</span>
+          <small>第一时间获取新文章 ↗</small>
+        </a>
+        <a class="connect-link" href={href('studio/')}>
+          <span>创意工作台</span>
+          <small>查看手绘线路与用电实验 ↗</small>
+        </a>
+        {profile.github && (
+          <a class="connect-link" href={profile.github} target="_blank" rel="noreferrer">
+            <span>GitHub</span>
+            <small>开源与代码 ↗</small>
+          </a>
+        )}
+        {profile.email && (
+          <a class="connect-link" href={`mailto:${profile.email}`}>
+            <span>邮件联系</span>
+            <small>直接交流 ↗</small>
+          </a>
+        )}
+      </div>
     </aside>
   </div>
 </Base>
