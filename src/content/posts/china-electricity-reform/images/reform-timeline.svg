@@ -1,16 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="中国电改四幕演进路线（2002 → 2025）">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="中国电改四幕演进路线（2002 → 2025）">
   <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2138" flood-opacity="0.05"/>
+    </filter>
     <style>
-      .bg { fill: #f8f9fc; }
-      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
-      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
-      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .bg { fill: #f7f8fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; filter: url(#card-shadow); }
+      .card-flat { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #374151; }
+      .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #64748b; }
       .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .grid { stroke: #e5eaf3; stroke-width: 1; }
-      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+      .grid { stroke: #e6ebf4; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.6; }
     </style>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
@@ -25,71 +29,72 @@
       <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
-  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
-  <text x="32" y="38" class="title">中国电改四幕演进路线（2002 → 2025）</text>
-  <text x="32" y="58" class="sub">每一次改革都在解决上一阶段的卡点，同时催生出今天电力交易里的核心机制</text>
-  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect class="bg" x="0" y="0" width="920" height="480" rx="16"/>
+  <rect x="1" y="1" width="918" height="478" rx="15" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="36" y="42" class="title">中国电改四幕演进路线（2002 → 2025）</text>
+  <text x="36" y="64" class="sub">每一次改革都在解决上一阶段的卡点，同时催生出今天电力交易里的核心机制</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="#e2e8f0" stroke-width="1"/>
   
-      <line x1="70" y1="142" x2="730" y2="142" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-      <!-- Act 1 -->
-      <circle cx="115" cy="142" r="14" fill="#eef3fc" stroke="#4667a8" stroke-width="3"/>
-      <text x="115" y="146" text-anchor="middle" class="mono" fill="#4667a8">01</text>
-      <text x="115" y="114" text-anchor="middle" class="mono" fill="#4667a8">2002 · 5号文</text>
-      <rect class="card" x="32" y="176" width="166" height="218" rx="10"/>
-      <rect x="32" y="176" width="166" height="5" rx="2" fill="#4667a8"/>
-      <text x="46" y="205" class="h3">拆公司：厂网分开</text>
-      <text x="46" y="232" class="muted">痛点：政企合一、独家垄断</text>
-      <text x="46" y="256" class="txt">• 拆出五大发电与两大电网</text>
-      <text x="46" y="276" class="txt">• 发电侧开始多元投资</text>
-      <rect x="44" y="302" width="142" height="74" rx="7" fill="#eef3fc"/>
-      <text x="54" y="322" class="mono" fill="#4667a8">遗留问题</text>
-      <text x="54" y="342" class="txt">电网仍统购统销，</text>
-      <text x="54" y="360" class="txt">赚购销差价。</text>
+      <line x1="90" y1="148" x2="830" y2="148" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
 
-      <!-- Act 2 -->
-      <circle cx="305" cy="142" r="14" fill="#ecf8f5" stroke="#2c8273" stroke-width="3"/>
-      <text x="305" y="146" text-anchor="middle" class="mono" fill="#2c8273">02</text>
-      <text x="305" y="114" text-anchor="middle" class="mono" fill="#2c8273">2015 · 9号文</text>
-      <rect class="card" x="222" y="176" width="166" height="218" rx="10"/>
-      <rect x="222" y="176" width="166" height="5" rx="2" fill="#2c8273"/>
-      <text x="236" y="205" class="h3">改模式：管中间放两头</text>
-      <text x="236" y="232" class="muted">痛点：电网吃差价、难直购</text>
-      <text x="236" y="256" class="txt">• 核定独立输配电价</text>
-      <text x="236" y="276" class="txt">• 电网转为“过路费收费站”</text>
-      <rect x="234" y="302" width="142" height="74" rx="7" fill="#ecf8f5"/>
-      <text x="244" y="322" class="mono" fill="#2c8273">催生新角色</text>
-      <text x="244" y="342" class="txt">售电公司、交易中心、</text>
-      <text x="244" y="360" class="txt">中长期与现货试点。</text>
+      <!-- Act 1: x=36, w=198 -->
+      <circle cx="135" cy="148" r="15" fill="#eef3fc" stroke="#4667a8" stroke-width="3"/>
+      <text x="135" y="152" text-anchor="middle" class="mono" fill="#4667a8">01</text>
+      <text x="135" y="118" text-anchor="middle" class="mono" fill="#4667a8">2002 · 5号文</text>
+      <rect class="card" x="36" y="182" width="198" height="254" rx="12"/>
+      <rect x="36" y="182" width="198" height="5" rx="2" fill="#4667a8"/>
+      <text x="54" y="214" class="h3">拆公司：厂网分开</text>
+      <text x="54" y="240" class="muted">痛点：政企合一、独家垄断</text>
+      <text x="54" y="268" class="txt">• 拆出五大发电与两大电网</text>
+      <text x="54" y="290" class="txt">• 发电侧开始多元竞争投资</text>
+      <rect x="52" y="320" width="166" height="96" rx="8" fill="#eef3fc"/>
+      <text x="64" y="344" class="mono" fill="#4667a8">留下的新问题</text>
+      <text x="64" y="368" class="txt">电网仍统购统销，</text>
+      <text x="64" y="388" class="txt">靠“买低卖高”赚差价。</text>
 
-      <!-- Act 3 -->
-      <circle cx="495" cy="142" r="14" fill="#fdf3ee" stroke="#b86846" stroke-width="3"/>
-      <text x="495" y="146" text-anchor="middle" class="mono" fill="#b86846">03</text>
-      <text x="495" y="114" text-anchor="middle" class="mono" fill="#b86846">2021 · 1439号文</text>
-      <rect class="card" x="412" y="176" width="166" height="218" rx="10"/>
-      <rect x="412" y="176" width="166" height="5" rx="2" fill="#b86846"/>
-      <text x="426" y="205" class="h3">全入市：能涨能跌</text>
-      <text x="426" y="232" class="muted">痛点：煤价暴涨电厂巨亏</text>
-      <text x="426" y="256" class="txt">• 取消工商业目录电价</text>
-      <text x="426" y="276" class="txt">• 煤电价浮动扩至 ±20%</text>
-      <rect x="424" y="302" width="142" height="74" rx="7" fill="#fdf3ee"/>
-      <text x="434" y="322" class="mono" fill="#b86846">兜底机制</text>
-      <text x="434" y="342" class="txt">未直接入市工商业，</text>
-      <text x="434" y="360" class="txt">由电网“代理购电”。</text>
+      <!-- Act 2: x=252, w=198 -->
+      <circle cx="351" cy="148" r="15" fill="#ecf8f5" stroke="#2c8273" stroke-width="3"/>
+      <text x="351" y="152" text-anchor="middle" class="mono" fill="#2c8273">02</text>
+      <text x="351" y="118" text-anchor="middle" class="mono" fill="#2c8273">2015 · 9号文</text>
+      <rect class="card" x="252" y="182" width="198" height="254" rx="12"/>
+      <rect x="252" y="182" width="198" height="5" rx="2" fill="#2c8273"/>
+      <text x="270" y="214" class="h3">改模式：管中间放两头</text>
+      <text x="270" y="240" class="muted">痛点：电网吃差价、难直购</text>
+      <text x="270" y="268" class="txt">• 核定独立“过路费”电价</text>
+      <text x="270" y="290" class="txt">• 电网转为收费站角色</text>
+      <rect x="268" y="320" width="166" height="96" rx="8" fill="#ecf8f5"/>
+      <text x="280" y="344" class="mono" fill="#2c8273">催生的新角色</text>
+      <text x="280" y="368" class="txt">售电公司、交易中心、</text>
+      <text x="280" y="388" class="txt">中长期与现货试点。</text>
 
-      <!-- Act 4 -->
-      <circle cx="685" cy="142" r="14" fill="#f3f1fb" stroke="#695ea3" stroke-width="3"/>
-      <text x="685" y="146" text-anchor="middle" class="mono" fill="#695ea3">04</text>
-      <text x="685" y="114" text-anchor="middle" class="mono" fill="#695ea3">2025 · 136号文</text>
-      <rect class="card" x="602" y="176" width="166" height="218" rx="10"/>
-      <rect x="602" y="176" width="166" height="5" rx="2" fill="#695ea3"/>
-      <text x="616" y="205" class="h3">新能源全面入市</text>
-      <text x="616" y="232" class="muted">痛点：风光午间大发难消纳</text>
-      <text x="616" y="256" class="txt">• 告别固定保价收购</text>
-      <text x="616" y="276" class="txt">• 价格由市场交易形成</text>
-      <rect x="614" y="302" width="142" height="74" rx="7" fill="#f3f1fb"/>
-      <text x="624" y="322" class="mono" fill="#695ea3">稳定器</text>
-      <text x="624" y="342" class="txt">可持续发展价格</text>
-      <text x="624" y="360" class="txt">差价结算机制。</text>
+      <!-- Act 3: x=468, w=198 -->
+      <circle cx="567" cy="148" r="15" fill="#fdf3ee" stroke="#b86846" stroke-width="3"/>
+      <text x="567" y="152" text-anchor="middle" class="mono" fill="#b86846">03</text>
+      <text x="567" y="118" text-anchor="middle" class="mono" fill="#b86846">2021 · 1439号文</text>
+      <rect class="card" x="468" y="182" width="198" height="254" rx="12"/>
+      <rect x="468" y="182" width="198" height="5" rx="2" fill="#b86846"/>
+      <text x="486" y="214" class="h3">全入市：能涨能跌</text>
+      <text x="486" y="240" class="muted">痛点：煤价暴涨电厂巨亏</text>
+      <text x="486" y="268" class="txt">• 取消工商业固定目录电价</text>
+      <text x="486" y="290" class="txt">• 煤电允许上下浮动 20%</text>
+      <rect x="484" y="320" width="166" height="96" rx="8" fill="#fdf3ee"/>
+      <text x="496" y="344" class="mono" fill="#b86846">兜底机制</text>
+      <text x="496" y="368" class="txt">没签售电公司的工厂，</text>
+      <text x="496" y="388" class="txt">由电网“代理购电”。</text>
+
+      <!-- Act 4: x=684, w=200 -->
+      <circle cx="784" cy="148" r="15" fill="#f3f1fb" stroke="#695ea3" stroke-width="3"/>
+      <text x="784" y="152" text-anchor="middle" class="mono" fill="#695ea3">04</text>
+      <text x="784" y="118" text-anchor="middle" class="mono" fill="#695ea3">2025 · 136号文</text>
+      <rect class="card" x="684" y="182" width="200" height="254" rx="12"/>
+      <rect x="684" y="182" width="200" height="5" rx="2" fill="#695ea3"/>
+      <text x="702" y="214" class="h3">新能源全面入市</text>
+      <text x="702" y="240" class="muted">痛点：午间光伏大发难消纳</text>
+      <text x="702" y="268" class="txt">• 风光告别固定保价收购</text>
+      <text x="702" y="290" class="txt">• 电价全面由市场竞价决定</text>
+      <rect x="700" y="320" width="168" height="96" rx="8" fill="#f3f1fb"/>
+      <text x="712" y="344" class="mono" fill="#695ea3">稳定器</text>
+      <text x="712" y="368" class="txt">多退少补的</text>
+      <text x="712" y="388" class="txt">差价结算兜底机制。</text>
       
 </svg>

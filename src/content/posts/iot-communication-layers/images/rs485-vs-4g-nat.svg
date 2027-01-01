@@ -1,16 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="从配电柜到云端：RS485 手拉手总线 + 4G 运营商 NAT 架构图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="从配电柜到云端：RS485 手拉手总线 + 4G 公司总机架构图">
   <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2138" flood-opacity="0.05"/>
+    </filter>
     <style>
-      .bg { fill: #f8f9fc; }
-      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
-      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
-      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .bg { fill: #f7f8fc; }
+      .card { fill: #ffffff; stroke-width: 1.4; filter: url(#card-shadow); }
+      .card:not([stroke]) { stroke: #dce2ef; }
+      .card-flat { fill: #ffffff; stroke-width: 1.4; }
+      .card-flat:not([stroke]) { stroke: #dce2ef; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .h3:not([fill]) { fill: #182035; }
+      .txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .txt:not([fill]) { fill: #374151; }
+      .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .muted:not([fill]) { fill: #64748b; }
       .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .grid { stroke: #e5eaf3; stroke-width: 1; }
-      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+      .grid { stroke: #e6ebf4; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.6; }
     </style>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
@@ -25,75 +34,78 @@
       <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
-  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
-  <text x="32" y="38" class="title">从配电柜到云端：RS485 手拉手总线 + 4G 运营商 NAT 架构图</text>
-  <text x="32" y="58" class="sub">物理接口、网络链路与应用协议各司其职；4G 处于内网 NAT 后，只能由网关主动向外建立长连接</text>
-  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect class="bg" x="0" y="0" width="920" height="480" rx="16"/>
+  <rect x="1" y="1" width="918" height="478" rx="15" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="36" y="42" class="title">从配电柜到云端：RS485 手拉手总线 + 4G 公司总机架构图</text>
+  <text x="36" y="64" class="sub">物理接口、网络链路与应用协议各司其职；4G 像只配分机号的总机，必须由网关主动向外拨通云端</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="#e2e8f0" stroke-width="1"/>
   
-      <!-- Left Zone: Electrical Cabinet (RS485 Daisy Chain) -->
-      <rect x="28" y="96" width="336" height="278" rx="12" fill="#eef3fc" fill-opacity="0.55" stroke="#4667a8" stroke-width="1.5" stroke-dasharray="5 4"/>
-      <text x="44" y="120" class="mono" fill="#4667a8">现场配电柜（RS485 两线差分总线 · Modbus RTU）</text>
+      <!-- Left Zone: Electrical Cabinet -->
+      <rect x="32" y="102" width="388" height="306" rx="14" fill="#eef3fc" fill-opacity="0.55" stroke="#4667a8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="52" y="128" class="mono" fill="#4667a8">现场配电柜（RS485 两线差分总线 · Modbus）</text>
 
       <!-- Meters -->
-      <rect class="card" x="48" y="142" width="84" height="62" rx="8"/>
-      <text x="90" y="168" text-anchor="middle" class="h3">电表 #1</text>
-      <text x="90" y="188" text-anchor="middle" class="muted">从站地址 1</text>
+      <rect class="card-flat" x="52" y="152" width="102" height="66" rx="8"/>
+      <text x="103" y="180" text-anchor="middle" class="h3">电表 #1</text>
+      <text x="103" y="202" text-anchor="middle" class="muted">门牌号 01</text>
 
-      <rect class="card" x="154" y="142" width="84" height="62" rx="8"/>
-      <text x="196" y="168" text-anchor="middle" class="h3">电表 #2</text>
-      <text x="196" y="188" text-anchor="middle" class="muted">从站地址 2</text>
+      <rect class="card-flat" x="175" y="152" width="102" height="66" rx="8"/>
+      <text x="226" y="180" text-anchor="middle" class="h3">电表 #2</text>
+      <text x="226" y="202" text-anchor="middle" class="muted">门牌号 02</text>
 
-      <rect class="card" x="260" y="142" width="84" height="62" rx="8"/>
-      <text x="302" y="168" text-anchor="middle" class="h3">电表 #N</text>
-      <text x="302" y="188" text-anchor="middle" class="muted">从站地址 N</text>
+      <rect class="card-flat" x="298" y="152" width="102" height="66" rx="8"/>
+      <text x="349" y="180" text-anchor="middle" class="h3">电表 #N</text>
+      <text x="349" y="202" text-anchor="middle" class="muted">门牌号 N</text>
 
-      <!-- Daisy chain A/B bus -->
-      <line x1="90" y1="204" x2="90" y2="236" stroke="#4667a8" stroke-width="2"/>
-      <line x1="196" y1="204" x2="196" y2="236" stroke="#4667a8" stroke-width="2"/>
-      <line x1="302" y1="204" x2="302" y2="236" stroke="#4667a8" stroke-width="2"/>
-      <line x1="56" y1="236" x2="392" y2="236" stroke="#4667a8" stroke-width="3"/>
-      <rect x="44" y="246" width="84" height="24" rx="5" fill="#fdf3ee" stroke="#b86846"/>
-      <text x="86" y="262" text-anchor="middle" class="mono" fill="#b86846">120Ω 电阻</text>
-      <text x="246" y="262" text-anchor="middle" class="muted">A/B 差分双绞线（最远 1200m）</text>
+      <!-- Bus lines -->
+      <line x1="103" y1="218" x2="103" y2="254" stroke="#4667a8" stroke-width="2"/>
+      <line x1="226" y1="218" x2="226" y2="254" stroke="#4667a8" stroke-width="2"/>
+      <line x1="349" y1="218" x2="349" y2="254" stroke="#4667a8" stroke-width="2"/>
+      <line x1="60" y1="254" x2="452" y2="254" stroke="#4667a8" stroke-width="3"/>
 
-      <rect class="card" x="48" y="288" width="296" height="66" rx="8"/>
-      <text x="62" y="310" class="mono" fill="#4667a8">串口参数必须严格对齐：9600-8-N-1</text>
-      <text x="62" y="330" class="muted">波特率 9600 · 8 数据位 · 无校验 · 1 停止位</text>
-      <text x="62" y="346" class="muted">差一项就会全屏乱码或超时无应答</text>
+      <!-- Resistor badge + wire label cleanly separated -->
+      <rect x="52" y="268" width="94" height="26" rx="6" fill="#fdf3ee" stroke="#b86846"/>
+      <text x="99" y="285" text-anchor="middle" class="mono" fill="#b86846">120Ω 吸音棉</text>
+      <text x="282" y="285" text-anchor="middle" class="muted">A/B 双绞线手拉手（最远 1200 米）</text>
+
+      <rect class="card-flat" x="52" y="314" width="348" height="74" rx="9"/>
+      <text x="68" y="340" class="mono" fill="#4667a8">串口对话暗号必须一致：9600-8-N-1</text>
+      <text x="68" y="362" class="muted">语速 9600 · 字长 8 位 · 无校验 · 1 位停顿</text>
+      <text x="68" y="378" class="muted">对讲机模式：同一时间只许一方说话</text>
 
       <!-- Middle: Edge Gateway -->
-      <rect class="card" x="392" y="178" width="136" height="122" rx="10" stroke="#2c8273" stroke-width="2"/>
-      <rect x="392" y="178" width="136" height="28" rx="8" fill="#2c8273"/>
-      <text x="460" y="197" text-anchor="middle" class="mono" fill="#ffffff">边缘网关</text>
-      <text x="460" y="226" text-anchor="middle" class="txt">• 轮询 Modbus</text>
-      <text x="460" y="246" text-anchor="middle" class="txt">• 协议转 MQTT</text>
-      <text x="460" y="266" text-anchor="middle" class="txt">• 断网本地缓存</text>
-      <text x="460" y="286" text-anchor="middle" class="muted">4G 内网 IP 10.x.x.x</text>
+      <rect class="card" x="454" y="182" width="144" height="148" rx="12" stroke="#2c8273" stroke-width="2"/>
+      <rect x="454" y="182" width="144" height="32" rx="10" fill="#2c8273"/>
+      <text x="526" y="203" text-anchor="middle" class="mono" fill="#ffffff">边缘网关</text>
+      <text x="526" y="238" text-anchor="middle" class="txt">• 现场点名读表</text>
+      <text x="526" y="262" text-anchor="middle" class="txt">• 翻译成云端格式</text>
+      <text x="526" y="286" text-anchor="middle" class="txt">• 断网本地暂存</text>
+      <text x="526" y="312" text-anchor="middle" class="muted">4G 内网分机号</text>
 
       <!-- NAT Firewall barrier -->
-      <line x1="576" y1="110" x2="576" y2="360" stroke="#b86846" stroke-width="2" stroke-dasharray="6 4"/>
-      <rect x="542" y="122" width="68" height="24" rx="5" fill="#fdf3ee" stroke="#b86846"/>
-      <text x="576" y="138" text-anchor="middle" class="mono" fill="#b86846">运营商 NAT</text>
+      <line x1="668" y1="116" x2="668" y2="396" stroke="#b86846" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="614" y="114" width="108" height="28" rx="6" fill="#fdf3ee" stroke="#b86846"/>
+      <text x="668" y="133" text-anchor="middle" class="mono" fill="#b86846">运营商总机 NAT</text>
 
-      <!-- Arrows across NAT -->
-      <line x1="528" y1="214" x2="628" y2="214" stroke="#2c8273" stroke-width="2.5" marker-end="url(#arr-teal)"/>
-      <rect x="540" y="186" width="76" height="20" rx="4" fill="#f8f9fc"/>
-      <text x="578" y="200" text-anchor="middle" class="muted" fill="#2c8273">主动建连 ✓</text>
+      <!-- Arrows across NAT with clean pill backdrops -->
+      <line x1="598" y1="228" x2="732" y2="228" stroke="#2c8273" stroke-width="2.6" marker-end="url(#arr-teal)"/>
+      <rect x="622" y="198" width="92" height="22" rx="5" fill="#f7f8fc"/>
+      <text x="668" y="213" text-anchor="middle" class="mono" fill="#2c8273">主动外拨 ✓</text>
 
-      <line x1="632" y1="264" x2="582" y2="264" stroke="#b86846" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-terra)"/>
-      <rect x="540" y="274" width="76" height="20" rx="4" fill="#f8f9fc"/>
-      <text x="578" y="288" text-anchor="middle" class="muted" fill="#b86846">公网直连 ✕</text>
+      <line x1="736" y1="286" x2="676" y2="286" stroke="#b86846" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arr-terra)"/>
+      <rect x="622" y="298" width="92" height="22" rx="5" fill="#f7f8fc"/>
+      <text x="668" y="313" text-anchor="middle" class="mono" fill="#b86846">公网直拨 ✕</text>
 
       <!-- Right: Cloud Platform -->
-      <rect class="card" x="636" y="178" width="136" height="122" rx="10" stroke="#4667a8" stroke-width="2"/>
-      <rect x="636" y="178" width="136" height="28" rx="8" fill="#4667a8"/>
-      <text x="704" y="197" text-anchor="middle" class="mono" fill="#ffffff">云端 IoT 平台</text>
-      <text x="704" y="226" text-anchor="middle" class="txt">• MQTT Broker</text>
-      <text x="704" y="246" text-anchor="middle" class="txt">• TLS 加密认证</text>
-      <text x="704" y="266" text-anchor="middle" class="txt">• 复用长连接下发</text>
-      <text x="704" y="286" text-anchor="middle" class="muted">公网固定域名/IP</text>
+      <rect class="card" x="742" y="182" width="144" height="148" rx="12" stroke="#4667a8" stroke-width="2"/>
+      <rect x="742" y="182" width="144" height="32" rx="10" fill="#4667a8"/>
+      <text x="814" y="203" text-anchor="middle" class="mono" fill="#ffffff">云端 IoT 平台</text>
+      <text x="814" y="238" text-anchor="middle" class="txt">• 接收上报数据</text>
+      <text x="814" y="262" text-anchor="middle" class="txt">• 加密身份核验</text>
+      <text x="814" y="286" text-anchor="middle" class="txt">• 顺原路发指令</text>
+      <text x="814" y="312" text-anchor="middle" class="muted">固定公网号码</text>
 
-      <text x="400" y="404" text-anchor="middle" class="sub">现场用 RS485 + Modbus 稳定采数，上云由网关穿过 NAT 主动建立 MQTT 长连接，下行指令复用同一条通道。</text>
+      <rect x="32" y="424" width="856" height="38" rx="8" fill="#eef3fc"/>
+      <text x="460" y="448" text-anchor="middle" class="txt">现场用 RS485 稳定采数，上云由网关穿过运营商总机主动拨通云端长连接，云端指令再顺着这通电话下发。</text>
       
 </svg>

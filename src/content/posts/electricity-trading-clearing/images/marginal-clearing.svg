@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="三台机组阶梯报价与「统一边际出清」原理">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="三台机组阶梯报价与「统一边际出清」原理">
   <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2138" flood-opacity="0.05"/>
+    </filter>
     <style>
-      .bg { fill: #f8f9fc; }
-      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
-      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
-      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .bg { fill: #f7f8fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; filter: url(#card-shadow); }
+      .card-flat { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .h3:not([fill]) { fill: #182035; }
+      .txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .txt:not([fill]) { fill: #374151; }
+      .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .muted:not([fill]) { fill: #64748b; }
       .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .grid { stroke: #e5eaf3; stroke-width: 1; }
-      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+      .grid { stroke: #e6ebf4; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.6; }
     </style>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
@@ -25,65 +32,66 @@
       <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
-  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
-  <text x="32" y="38" class="title">三台机组阶梯报价与「统一边际出清」原理</text>
-  <text x="32" y="58" class="sub">系统需求 100 MW：按报价从低到高依次调用 A → B → C，由满足最后 1 度电的机组 C 决定全场出清价</text>
-  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect class="bg" x="0" y="0" width="920" height="480" rx="16"/>
+  <rect x="1" y="1" width="918" height="478" rx="15" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="36" y="42" class="title">三台机组阶梯报价与「统一边际出清」原理</text>
+  <text x="36" y="64" class="sub">系统需求 100 MW：按报价从低到高依次调用 A(40) → B(50) → C(10)，由最后 1 度电的报价决定全场统一价</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="#e2e8f0" stroke-width="1"/>
   
       <!-- Axes -->
-      <line x1="88" y1="340" x2="660" y2="340" class="axis"/>
-      <line x1="88" y1="100" x2="88" y2="340" class="axis"/>
-      <!-- Horizontal grid -->
-      <line x1="88" y1="268" x2="660" y2="268" class="grid"/>
-      <line x1="88" y1="232" x2="660" y2="232" class="grid"/>
-      <line x1="88" y1="160" x2="660" y2="160" class="grid"/>
-      <text x="76" y="344" text-anchor="end" class="muted">0</text>
-      <text x="76" y="272" text-anchor="end" class="mono" fill="#2c8273">200</text>
-      <text x="76" y="236" text-anchor="end" class="mono" fill="#4667a8">300</text>
-      <text x="76" y="164" text-anchor="end" class="mono" fill="#b86846">500</text>
-      <text x="48" y="96" class="muted">元/MWh</text>
+      <line x1="96" y1="366" x2="720" y2="366" class="axis"/>
+      <line x1="96" y1="112" x2="96" y2="366" class="axis"/>
+      <!-- Grid -->
+      <line x1="96" y1="286" x2="720" y2="286" class="grid"/>
+      <line x1="96" y1="246" x2="720" y2="246" class="grid"/>
+      <line x1="96" y1="166" x2="720" y2="166" class="grid"/>
+      <text x="82" y="370" text-anchor="end" class="muted">0</text>
+      <text x="82" y="290" text-anchor="end" class="mono" fill="#2c8273">200</text>
+      <text x="82" y="250" text-anchor="end" class="mono" fill="#4667a8">300</text>
+      <text x="82" y="170" text-anchor="end" class="mono" fill="#b86846">500</text>
+      <text x="52" y="106" class="muted">元/MWh</text>
 
-      <!-- Uniform clearing price shaded surplus for A (0-40) and B (40-90) -->
-      <rect x="88" y="160" width="176" height="108" fill="#2c8273" fill-opacity="0.10"/>
-      <rect x="264" y="160" width="220" height="72" fill="#4667a8" fill-opacity="0.10"/>
+      <!-- Scale: 1 MW = 5 px (120 MW = 600 px, x from 96 to 696) -->
+      <!-- Surplus shaded areas -->
+      <rect x="96" y="166" width="200" height="120" fill="#2c8273" fill-opacity="0.10"/>
+      <rect x="296" y="166" width="250" height="80" fill="#4667a8" fill-opacity="0.10"/>
 
-      <!-- Generator A: 0-40 MW @ 200 -->
-      <rect x="88" y="268" width="176" height="72" fill="#ecf8f5" stroke="#2c8273" stroke-width="2"/>
-      <text x="176" y="298" text-anchor="middle" class="h3" fill="#2c8273">机组 A（40 MW）</text>
-      <text x="176" y="318" text-anchor="middle" class="txt">报价 200 · 全部中标</text>
-      <text x="176" y="214" text-anchor="middle" class="muted" fill="#2c8273">赚取价差 +300/MWh</text>
+      <!-- Gen A: 40 MW = 200px (96..296) -->
+      <rect x="96" y="286" width="200" height="80" fill="#ecf8f5" stroke="#2c8273" stroke-width="2"/>
+      <text x="196" y="320" text-anchor="middle" class="h3" fill="#2c8273">机组 A（40 MW）</text>
+      <text x="196" y="342" text-anchor="middle" class="txt">报价 200 · 全部中标</text>
+      <text x="196" y="226" text-anchor="middle" class="mono" fill="#2c8273">赚取价差 +300/MWh</text>
 
-      <!-- Generator B: 40-90 MW @ 300 -->
-      <rect x="264" y="232" width="220" height="108" fill="#eef3fc" stroke="#4667a8" stroke-width="2"/>
-      <text x="374" y="282" text-anchor="middle" class="h3" fill="#4667a8">机组 B（50 MW）</text>
-      <text x="374" y="302" text-anchor="middle" class="txt">报价 300 · 全部中标</text>
-      <text x="374" y="198" text-anchor="middle" class="muted" fill="#4667a8">赚取价差 +200/MWh</text>
+      <!-- Gen B: 50 MW = 250px (296..546) -->
+      <rect x="296" y="246" width="250" height="120" fill="#eef3fc" stroke="#4667a8" stroke-width="2"/>
+      <text x="421" y="298" text-anchor="middle" class="h3" fill="#4667a8">机组 B（50 MW）</text>
+      <text x="421" y="320" text-anchor="middle" class="txt">报价 300 · 全部中标</text>
+      <text x="421" y="210" text-anchor="middle" class="mono" fill="#4667a8">赚取价差 +200/MWh</text>
 
-      <!-- Generator C: 90-120 MW @ 500 (10 MW cleared + 20 MW uncleared) -->
-      <rect x="484" y="160" width="44" height="180" fill="#fdf3ee" stroke="#b86846" stroke-width="2"/>
-      <rect x="528" y="160" width="88" height="180" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <text x="506" y="242" text-anchor="middle" class="mono" fill="#b86846">C</text>
-      <text x="506" y="262" text-anchor="middle" class="muted" fill="#b86846">中10</text>
-      <text x="572" y="254" text-anchor="middle" class="muted">未中标 20</text>
+      <!-- Gen C: 30 MW = 150px (546..696), cleared 10 MW = 50px (546..596) -->
+      <rect x="546" y="166" width="50" height="200" fill="#fdf3ee" stroke="#b86846" stroke-width="2"/>
+      <rect x="596" y="166" width="100" height="200" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="571" y="258" text-anchor="middle" class="mono" fill="#b86846">C</text>
+      <text x="571" y="278" text-anchor="middle" class="muted" fill="#b86846">中10</text>
+      <text x="646" y="268" text-anchor="middle" class="muted">未中标 20</text>
 
-      <!-- Demand vertical line at 100 MW (x=528) -->
-      <line x1="528" y1="104" x2="528" y2="340" stroke="#b86846" stroke-width="2.5" stroke-dasharray="6 4"/>
-      <!-- Clearing price horizontal line -->
-      <line x1="88" y1="160" x2="656" y2="160" stroke="#b86846" stroke-width="2"/>
-      <circle cx="528" cy="160" r="6" fill="#b86846"/>
+      <!-- Demand line at 100 MW (x=596) -->
+      <line x1="596" y1="114" x2="596" y2="366" stroke="#b86846" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <line x1="96" y1="166" x2="720" y2="166" stroke="#b86846" stroke-width="2"/>
+      <circle cx="596" cy="166" r="6" fill="#b86846"/>
 
-      <!-- Callout box -->
-      <rect class="card" x="554" y="96" width="214" height="54" rx="8"/>
-      <text x="568" y="118" class="mono" fill="#b86846">边际出清价 = 500 元/MWh</text>
-      <text x="568" y="138" class="muted">A(40)、B(50)、C(10) 统一按 500 结算</text>
+      <!-- Callout Card on the right -->
+      <rect class="card" x="622" y="98" width="260" height="58" rx="10"/>
+      <text x="640" y="122" class="mono" fill="#b86846">统一边际出清价 = 500 元/MWh</text>
+      <text x="640" y="142" class="muted">A(40)、B(50)、C(10) 全部按 500 结算</text>
 
-      <!-- X-axis labels -->
-      <text x="264" y="362" text-anchor="middle" class="muted">40 MW</text>
-      <text x="484" y="362" text-anchor="middle" class="muted">90 MW</text>
-      <text x="536" y="362" text-anchor="middle" class="mono" fill="#b86846">100 MW</text>
-      <text x="616" y="362" text-anchor="middle" class="muted">120 MW</text>
+      <!-- X-axis ticks -->
+      <text x="296" y="388" text-anchor="middle" class="muted">40 MW</text>
+      <text x="546" y="388" text-anchor="middle" class="muted">90 MW</text>
+      <text x="596" y="388" text-anchor="middle" class="mono" fill="#b86846">100 MW</text>
+      <text x="696" y="388" text-anchor="middle" class="muted">120 MW</text>
 
-      <text x="400" y="402" text-anchor="middle" class="txt">为什么不按各自报价付？统一边际出清激励低成本机组“如实报低价”，而不是去猜最高价赌博。</text>
+      <rect x="36" y="410" width="848" height="44" rx="9" fill="#eef3fc"/>
+      <text x="460" y="437" text-anchor="middle" class="txt">为什么不按各自报价付？统一边际出清激励低成本电厂<tspan font-weight="700" fill="#4667a8">“如实报低价”</tspan>，而不是去猜最高价赌博。</text>
       
 </svg>

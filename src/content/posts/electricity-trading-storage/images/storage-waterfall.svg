@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="拆穿储能「3 年回本 PPT」：年收益的四层现实缩水">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="拆穿储能「3 年回本 PPT」：年收益的四层现实缩水">
   <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2138" flood-opacity="0.05"/>
+    </filter>
     <style>
-      .bg { fill: #f8f9fc; }
-      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
-      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
-      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .bg { fill: #f7f8fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; filter: url(#card-shadow); }
+      .card-flat { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .h3:not([fill]) { fill: #182035; }
+      .txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .txt:not([fill]) { fill: #374151; }
+      .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .muted:not([fill]) { fill: #64748b; }
       .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .grid { stroke: #e5eaf3; stroke-width: 1; }
-      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+      .grid { stroke: #e6ebf4; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.6; }
     </style>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
@@ -25,50 +32,56 @@
       <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
-  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
-  <text x="32" y="38" class="title">拆穿储能「3 年回本 PPT」：年收益的四层现实缩水</text>
-  <text x="32" y="58" class="sub">以 1 MW / 2 MWh 工商业储能为例：每剥离一层物理与业务约束，回本周期都在拉长</text>
-  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect class="bg" x="0" y="0" width="920" height="480" rx="16"/>
+  <rect x="1" y="1" width="918" height="478" rx="15" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="36" y="42" class="title">拆穿储能「3 年回本 PPT」：年收益的四层现实缩水</text>
+  <text x="36" y="64" class="sub">以 1 MW / 2 MWh 工商业储能为例：每剥离一层物理与业务约束，回本周期都在明显拉长</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="#e2e8f0" stroke-width="1"/>
   
-      <line x1="60" y1="330" x2="755" y2="330" class="axis"/>
-      <!-- Step 1: PPT ideal 102.2w -->
-      <rect x="80" y="126" width="110" height="204" rx="6" fill="#4667a8"/>
-      <text x="135" y="116" text-anchor="middle" class="mono" fill="#4667a8">102.2 万</text>
-      <text x="135" y="222" text-anchor="middle" class="txt" fill="#ffffff">PPT 理想值</text>
-      <text x="135" y="240" text-anchor="middle" class="muted" fill="#dbeafe">每天两充两放</text>
-      <text x="135" y="352" text-anchor="middle" class="txt">① 纸面满打满算</text>
+      <line x1="60" y1="364" x2="730" y2="364" class="axis"/>
 
-      <!-- Step 2: After DoD + RTE (~73.6w) -->
-      <rect x="235" y="183" width="110" height="147" rx="6" fill="#5b7bb8"/>
-      <rect x="235" y="126" width="110" height="57" rx="4" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
-      <text x="290" y="159" text-anchor="middle" class="mono" fill="#b86846">−28.6 万</text>
-      <text x="290" y="255" text-anchor="middle" class="mono" fill="#ffffff">73.6 万</text>
-      <text x="290" y="352" text-anchor="middle" class="txt">② 扣 DoD 与效率</text>
+      <!-- Step 1: 102.2w (h=224, y=140) -->
+      <rect x="78" y="140" width="124" height="224" rx="7" fill="#4667a8"/>
+      <text x="140" y="128" text-anchor="middle" class="mono" fill="#4667a8">102.2 万/年</text>
+      <text x="140" y="244" text-anchor="middle" class="h3" fill="#ffffff" style="fill:#ffffff">PPT 理想值</text>
+      <text x="140" y="266" text-anchor="middle" class="muted" fill="#dbeafe" style="fill:#dbeafe">每天满打满算</text>
+      <text x="140" y="284" text-anchor="middle" class="muted" fill="#dbeafe" style="fill:#dbeafe">两充两放</text>
+      <text x="140" y="388" text-anchor="middle" class="txt">① 纸面满负荷</text>
 
-      <!-- Step 3: After Holidays + 2nd cycle spread (43.8w) -->
-      <rect x="390" y="242" width="110" height="88" rx="6" fill="#2c8273"/>
-      <rect x="390" y="183" width="110" height="59" rx="4" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
-      <text x="445" y="217" text-anchor="middle" class="mono" fill="#b86846">−29.8 万</text>
-      <text x="445" y="290" text-anchor="middle" class="mono" fill="#ffffff">43.8 万</text>
-      <text x="445" y="352" text-anchor="middle" class="txt">③ 扣节假日/二充</text>
+      <!-- Step 2: 76.2w (h=167, y=197) -->
+      <rect x="242" y="197" width="124" height="167" rx="7" fill="#5b7bb8"/>
+      <rect x="242" y="140" width="124" height="54" rx="5" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
+      <text x="304" y="172" text-anchor="middle" class="mono" fill="#b86846">−26.0 万</text>
+      <text x="304" y="285" text-anchor="middle" class="mono" fill="#ffffff" style="fill:#ffffff">76.2 万</text>
+      <text x="304" y="388" text-anchor="middle" class="txt">② 扣效率与留底电</text>
 
-      <!-- Step 4: After O&M + Degradation (~28w) -->
-      <rect x="545" y="274" width="110" height="56" rx="6" fill="#b86846"/>
-      <rect x="545" y="242" width="110" height="32" rx="4" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
-      <text x="600" y="262" text-anchor="middle" class="mono" fill="#b86846">−15.8 万</text>
-      <text x="600" y="306" text-anchor="middle" class="mono" fill="#ffffff">~28 万/年</text>
-      <text x="600" y="352" text-anchor="middle" class="txt">④ 扣运维与折旧</text>
+      <!-- Step 3: 43.8w (h=96, y=268) -->
+      <rect x="406" y="268" width="124" height="96" rx="7" fill="#2c8273"/>
+      <rect x="406" y="197" width="124" height="68" rx="5" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
+      <text x="468" y="236" text-anchor="middle" class="mono" fill="#b86846">−32.4 万</text>
+      <text x="468" y="320" text-anchor="middle" class="mono" fill="#ffffff" style="fill:#ffffff">43.8 万</text>
+      <text x="468" y="388" text-anchor="middle" class="txt">③ 扣节假日与二充</text>
 
-      <!-- Right takeaway box -->
-      <rect class="card" x="670" y="126" width="102" height="204" rx="10"/>
-      <text x="721" y="160" text-anchor="middle" class="mono" fill="#b86846">回本周期</text>
-      <text x="721" y="196" text-anchor="middle" class="muted">PPT 宣称</text>
-      <text x="721" y="216" text-anchor="middle" class="h3" fill="#4667a8">~2.5 年</text>
-      <line x1="686" y1="234" x2="756" y2="234" stroke="#e2e8f0"/>
-      <text x="721" y="260" text-anchor="middle" class="muted">真实静态</text>
-      <text x="721" y="284" text-anchor="middle" class="h3" fill="#b86846">5 ~ 6 年</text>
+      <!-- Step 4: 39.0w (h=85, y=279) -->
+      <rect x="570" y="279" width="124" height="85" rx="7" fill="#b86846"/>
+      <rect x="570" y="268" width="124" height="10" rx="3" fill="#fdf3ee" stroke="#b86846" stroke-dasharray="4 3"/>
+      <text x="632" y="260" text-anchor="middle" class="mono" fill="#b86846">−4.8 万运维</text>
+      <text x="632" y="326" text-anchor="middle" class="mono" fill="#ffffff" style="fill:#ffffff">39.0 万/年</text>
+      <text x="632" y="388" text-anchor="middle" class="txt">④ 扣固定运维保险</text>
 
-      <text x="400" y="396" text-anchor="middle" class="sub">先算「物理上能执行多少次」，再算「扣完效率、折旧与固定运维后还能剩多少真金白银」。</text>
+      <!-- Right Summary Card -->
+      <rect class="card" x="748" y="136" width="136" height="228" rx="12"/>
+      <text x="816" y="168" text-anchor="middle" class="mono" fill="#b86846">回本周期对比</text>
+      <text x="816" y="200" text-anchor="middle" class="muted">供应商 PPT 宣称</text>
+      <text x="816" y="224" text-anchor="middle" class="h3" fill="#4667a8" style="fill:#4667a8">不到 3 年</text>
+      <line x1="770" y1="242" x2="862" y2="242" stroke="#e2e8f0"/>
+      <text x="816" y="266" text-anchor="middle" class="muted">静态回本（扣运维）</text>
+      <text x="816" y="290" text-anchor="middle" class="h3" fill="#2c8273" style="fill:#2c8273">约 4.1 年</text>
+      <line x1="770" y1="306" x2="862" y2="306" stroke="#e2e8f0"/>
+      <text x="816" y="328" text-anchor="middle" class="muted">动态回本（含衰减）</text>
+      <text x="816" y="352" text-anchor="middle" class="h3" fill="#b86846" style="fill:#b86846">5 ~ 6 年+</text>
+
+      <rect x="36" y="414" width="848" height="42" rx="9" fill="#eef3fc"/>
+      <text x="460" y="440" text-anchor="middle" class="txt">评估铁律：先算「物理上一年能执行几次」，再算「扣完效率损耗、电池折旧与固定运维后能剩多少净现金」。</text>
       
 </svg>

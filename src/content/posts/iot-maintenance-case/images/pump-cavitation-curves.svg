@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-label="循环泵 P-01 气蚀真故障 vs 传感器碰松误报：多维趋势对比">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="循环泵 P-01 气蚀真故障 vs 探头碰松误报：多维趋势对比">
   <defs>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1a2138" flood-opacity="0.05"/>
+    </filter>
     <style>
-      .bg { fill: #f8f9fc; }
-      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.5; }
-      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
-      .h3 { font: 600 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1a2138; }
-      .txt { font: 400 12px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #3b445e; }
-      .muted { font: 400 11px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #667089; }
+      .bg { fill: #f7f8fc; }
+      .card { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; filter: url(#card-shadow); }
+      .card-flat { fill: #ffffff; stroke: #dce2ef; stroke-width: 1.4; }
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #182035; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5e6880; }
+      .h3 { font: 600 14.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .h3:not([fill]) { fill: #182035; }
+      .txt { font: 400 12.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .txt:not([fill]) { fill: #374151; }
+      .muted { font: 400 11.5px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+      .muted:not([fill]) { fill: #64748b; }
       .mono { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .grid { stroke: #e5eaf3; stroke-width: 1; }
-      .axis { stroke: #94a3b8; stroke-width: 1.5; }
+      .grid { stroke: #e6ebf4; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1.6; }
     </style>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0 1 L9 5 L0 9 z" fill="#4667a8"/>
@@ -25,52 +32,56 @@
       <path d="M0 1 L9 5 L0 9 z" fill="#64748b"/>
     </marker>
   </defs>
-  <rect class="bg" x="0" y="0" width="800" height="430" rx="14"/>
-  <rect x="1" y="1" width="798" height="428" rx="13" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
-  <text x="32" y="38" class="title">循环泵 P-01 气蚀真故障 vs 传感器碰松误报：多维趋势对比</text>
-  <text x="32" y="58" class="sub">单一指标容易误判，把“电流 + 出口压力 + 轴承振动 RMS”叠在一起看，真故障与假告警一目了然</text>
-  <line x1="32" y1="72" x2="768" y2="72" stroke="#e2e8f0" stroke-width="1"/>
+  <rect class="bg" x="0" y="0" width="920" height="480" rx="16"/>
+  <rect x="1" y="1" width="918" height="478" rx="15" fill="none" stroke="#dce2ef" stroke-width="1.5"/>
+  <text x="36" y="42" class="title">循环泵 P-01 气蚀真故障 vs 探头碰松误报：多维趋势对比</text>
+  <text x="36" y="64" class="sub">单一指标极易误判，把“电流 + 出口压力 + 轴承振动”叠在一起看，真故障与假告警一目了然</text>
+  <line x1="36" y1="80" x2="884" y2="80" stroke="#e2e8f0" stroke-width="1"/>
   
-      <!-- Top Chart: True Cavitation Fault (3 Days) -->
-      <rect class="card" x="32" y="92" width="468" height="292" rx="12"/>
-      <text x="50" y="118" class="h3" fill="#b86846">真故障：Y 型滤网堵塞引发气蚀（连续 3 天演变）</text>
-      <line x1="64" y1="310" x2="476" y2="310" class="axis"/>
-      <line x1="64" y1="142" x2="64" y2="310" class="axis"/>
+      <!-- Left Card: True Fault (w=520) -->
+      <rect class="card" x="36" y="100" width="520" height="346" rx="12"/>
+      <text x="58" y="132" class="h3" fill="#b86846">真故障：入口滤网堵塞引发气蚀（连续 3 天缓慢演变）</text>
+      <line x1="72" y1="354" x2="532" y2="354" class="axis"/>
+      <line x1="72" y1="164" x2="72" y2="354" class="axis"/>
 
-      <!-- Current flat (72A) -->
-      <path d="M 74 226 L 464 228" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="466" y="220" text-anchor="end" class="muted">电流平稳 ~72 A（排除过载）</text>
+      <!-- Current flat -->
+      <path d="M 84 264 L 520 266" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="86" y="242" width="188" height="19" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="92" y="256" class="muted">电流平稳 ~72 A（排除电机过载）</text>
 
-      <!-- Outlet Pressure dropping (0.42 -> 0.36 MPa) -->
-      <path d="M 74 176 C 180 182, 310 218, 464 266" fill="none" stroke="#4667a8" stroke-width="2.6"/>
-      <text x="150" y="168" class="mono" fill="#4667a8">出口压力 0.42 → 0.36 MPa ↓</text>
+      <!-- Pressure dropping -->
+      <path d="M 84 202 C 200 208, 340 250, 520 306" fill="none" stroke="#4667a8" stroke-width="2.8"/>
+      <text x="92" y="190" class="mono" fill="#4667a8">出口压力 0.42 → 0.36 MPa ↓</text>
 
-      <!-- Vibration RMS rising (1.8 -> 4.6 mm/s) -->
-      <path d="M 74 282 C 190 274, 300 236, 464 156" fill="none" stroke="#b86846" stroke-width="3"/>
-      <text x="348" y="152" class="mono" fill="#b86846">振动 RMS 1.8 → 4.6 mm/s ↑</text>
+      <!-- Vibration rising -->
+      <path d="M 84 326 C 210 318, 340 274, 520 182" fill="none" stroke="#b86846" stroke-width="3.2"/>
+      <text x="518" y="172" text-anchor="end" class="mono" fill="#b86846">轴承振动 1.8 → 4.6 mm/s ↑</text>
 
-      <text x="90" y="330" class="muted">Day 1</text>
-      <text x="260" y="330" class="muted">Day 2</text>
-      <text x="435" y="330" class="mono" fill="#b86846">Day 3 派单拆检</text>
-      <text x="50" y="362" class="txt">物理解读：压力缓降 + 振动持续抬升 = 入口吸空/气蚀典型特征。</text>
+      <text x="100" y="378" class="muted">Day 1</text>
+      <text x="295" y="378" class="muted">Day 2</text>
+      <text x="480" y="378" text-anchor="middle" class="mono" fill="#b86846">Day 3 派单拆检</text>
 
-      <!-- Right Chart: False Alarm (Sensor knocked loose) -->
-      <rect class="card" x="518" y="92" width="250" height="292" rx="12"/>
-      <text x="534" y="118" class="h3" fill="#2c8273">误报分支：磁吸探头碰松</text>
-      <line x1="544" y1="310" x2="746" y2="310" class="axis"/>
-      <line x1="544" y1="142" x2="544" y2="310" class="axis"/>
+      <rect x="58" y="396" width="474" height="36" rx="7" fill="#fdf3ee"/>
+      <text x="295" y="419" text-anchor="middle" class="txt" fill="#b86846">特征解读：压力缓降 + 振动持续抬升 = 吸口堵住憋出气泡敲打金属（气蚀）</text>
+
+      <!-- Right Card: False Alarm (w=308) -->
+      <rect class="card" x="576" y="100" width="308" height="346" rx="12"/>
+      <text x="598" y="132" class="h3" fill="#2c8273">误报分支：磁吸探头被碰松</text>
+      <line x1="606" y1="354" x2="860" y2="354" class="axis"/>
+      <line x1="606" y1="164" x2="606" y2="354" class="axis"/>
 
       <!-- Pressure flat -->
-      <path d="M 550 186 L 740 186" fill="none" stroke="#4667a8" stroke-width="2"/>
-      <text x="645" y="176" text-anchor="middle" class="muted" fill="#4667a8">压力正常 0.42 MPa</text>
+      <path d="M 614 236 L 852 236" fill="none" stroke="#4667a8" stroke-width="2.2"/>
+      <rect x="720" y="213" width="136" height="20" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+      <text x="788" y="227" text-anchor="middle" class="mono" fill="#4667a8">压力 0.42 MPa 不变</text>
 
-      <!-- Sudden step spike to 12.5 mm/s -->
-      <path d="M 550 282 L 626 282 L 632 146 L 652 152 L 658 298 L 740 298" fill="none" stroke="#b86846" stroke-width="2.5"/>
-      <circle cx="638" cy="148" r="4.5" fill="#b86846"/>
-      <text x="692" y="152" text-anchor="middle" class="mono" fill="#b86846">12.5 骤飙</text>
+      <!-- Sudden step spike -->
+      <path d="M 614 326 L 704 326 L 710 172 L 736 178 L 742 340 L 852 340" fill="none" stroke="#b86846" stroke-width="2.8"/>
+      <circle cx="716" cy="174" r="5" fill="#b86846"/>
+      <text x="794" y="178" text-anchor="middle" class="mono" fill="#b86846">1 秒骤飙 12.5 mm/s</text>
 
-      <rect x="534" y="324" width="218" height="48" rx="7" fill="#ecf8f5"/>
-      <text x="544" y="344" class="txt" fill="#2c8273">无压力联动 + 阶跃突变</text>
-      <text x="544" y="362" class="muted">先查安装与数据质量，勿盲目停泵！</text>
+      <rect x="598" y="376" width="264" height="56" rx="8" fill="#ecf8f5"/>
+      <text x="730" y="400" text-anchor="middle" class="txt" fill="#2c8273">无压力联动 + 竖直折线突变</text>
+      <text x="730" y="420" text-anchor="middle" class="muted">先查探头有没有松动，切忌盲目停泵！</text>
       
 </svg>
